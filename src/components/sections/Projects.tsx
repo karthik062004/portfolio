@@ -1,0 +1,617 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ExternalLink,
+  BookOpen,
+  Sparkles,
+  Terminal,
+  Shield,
+  Brain,
+  X,
+  Play,
+  Cpu,
+} from "lucide-react";
+import { GithubIcon as Github } from "@/components/ui/BrandIcons";
+import Card3D from "../ui/Card3D";
+
+interface Project {
+  id: string;
+  title: string;
+  category: "frontend" | "cybersecurity" | "ml";
+  tag?: string;
+  description: string;
+  tech: string[];
+  features: string[];
+  github?: string;
+  demo?: string;
+  featured?: boolean;
+  visualMockup: React.ReactNode;
+  caseStudy: {
+    problem: string;
+    solution: string;
+    architecture: string[];
+  };
+}
+
+export default function Projects() {
+  const [activeTab, setActiveTab] = useState<"frontend" | "cybersecurity" | "ml">("frontend");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const projects: Project[] = [
+    // --- FRONTEND ---
+    {
+      id: "game-vault",
+      title: "Game Vault",
+      category: "frontend",
+      tag: "⭐ Best Full Stack Project",
+      featured: true,
+      description:
+        "Game Vault is a premium Full Stack Game Store and Digital Library providing a complete Steam-inspired experience. Discover, purchase, simulate downloads, and manage games through an elegant, dark interface.",
+      tech: ["Flask", "Python", "SQLite", "HTML", "CSS", "JavaScript", "CheapShark API"],
+      features: [
+        "CheapShark API Integration for live price comparisons",
+        "Server-Sent Events (SSE) for interactive download simulations",
+        "Dual Currency (INR/USD) options and EMI calculator plans",
+        "Complete Admin Dashboard for store catalog edits",
+        "Wishlist, secure fake checkout, and grid/list search filters",
+      ],
+      github: "https://github.com/karthik062004/gamestore",
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#070709] flex flex-col font-mono text-[9px] text-zinc-400 overflow-hidden">
+          {/* Header */}
+          <div className="border-b border-zinc-800 p-2 flex items-center justify-between bg-zinc-900/40 select-none">
+            <span className="text-zinc-200 font-semibold flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-neon-green" /> GameVault Store
+            </span>
+            <span className="text-zinc-500">USD/INR Toggle</span>
+          </div>
+          {/* Game Store Layout */}
+          <div className="p-3 flex-1 flex flex-col justify-between">
+            <div className="grid grid-cols-2 gap-2">
+              <div className="p-2 border border-zinc-800 bg-zinc-950/80 rounded flex flex-col justify-between h-16">
+                <span className="text-zinc-300 font-bold">Cyberpunk 2077</span>
+                <div className="flex justify-between items-center text-[7px]">
+                  <span className="text-green-400 font-bold">-60% $19.99</span>
+                  <span className="text-zinc-500">EMI $1.99/mo</span>
+                </div>
+              </div>
+              <div className="p-2 border border-zinc-850 bg-zinc-950/40 rounded flex flex-col justify-between h-16 opacity-75">
+                <span className="text-zinc-400">Elden Ring</span>
+                <div className="flex justify-between items-center text-[7px]">
+                  <span className="text-zinc-300 font-bold">$59.99</span>
+                  <span className="text-zinc-600">CheapShark API</span>
+                </div>
+              </div>
+            </div>
+            {/* SSE Progress */}
+            <div className="p-2 border border-zinc-800 bg-zinc-900/30 rounded mt-2">
+              <div className="flex justify-between text-[7px] text-zinc-400 mb-1 select-none">
+                <span>Downloading Asset...</span>
+                <span>78.4 MB/s (62% Done)</span>
+              </div>
+              <div className="w-full bg-zinc-800 h-1 rounded-full overflow-hidden">
+                <div className="bg-gradient-to-r from-electric-blue to-purple h-full w-[62%]" />
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
+      caseStudy: {
+        problem:
+          "E-commerce stores often rely on hardcoded assets and lack responsive pricing structures, providing poor user experiences during high-traffic sales or currency variations.",
+        solution:
+          "Leveraged the CheapShark API to pull live product deals in real-time, built an EMI payments logic engine to divide plans dynamically, and used HTML5 Server-Sent Events (SSE) to push download updates to clients asynchronously without polling overhead.",
+        architecture: [
+          "Python Flask web application controller mapping SQLite database models.",
+          "CheapShark live endpoints synced with Client UI fetches.",
+          "SSE connections routing live byte buffers for interactive file simulations.",
+        ],
+      },
+    },
+    {
+      id: "resume-builder",
+      title: "Interactive Resume Builder",
+      category: "frontend",
+      description:
+        "A premium interactive web application enabling candidates to construct, structure, live-edit, and output industry-grade developer resumes with clean configurations.",
+      tech: ["HTML", "CSS", "JavaScript"],
+      features: [
+        "Interactive form-to-paper real-time layout syncing",
+        "Clean, standardized corporate template alignments",
+        "Export configurations optimized for modern web prints",
+      ],
+      github: "https://github.com/karthik062004/resumebuilder",
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#09090b] p-3 flex flex-col justify-between font-mono text-[8px] text-zinc-500 overflow-hidden">
+          <div className="border border-zinc-800 bg-zinc-950 p-2 flex-1 rounded flex gap-2">
+            {/* Left section editor */}
+            <div className="w-1/2 border-r border-zinc-900 pr-2 space-y-1.5">
+              <div className="h-2 w-10 bg-zinc-800 rounded" />
+              <div className="h-3 w-full bg-zinc-900 rounded border border-zinc-800 flex items-center px-1 text-[6px] text-zinc-400">
+                Karthik K K
+              </div>
+              <div className="h-3 w-full bg-zinc-900 rounded border border-zinc-800 flex items-center px-1 text-[6px] text-zinc-400">
+                MCA student...
+              </div>
+            </div>
+            {/* Right section paper preview */}
+            <div className="w-1/2 bg-zinc-900/30 p-1.5 flex flex-col gap-1 rounded border border-zinc-850">
+              <div className="h-1.5 w-12 bg-white/70 rounded self-center" />
+              <div className="h-1 w-full bg-zinc-800 rounded" />
+              <div className="h-1 w-full bg-zinc-800 rounded" />
+              <div className="h-1.5 w-8 bg-electric-blue/40 rounded mt-1" />
+              <div className="h-1 w-full bg-zinc-800 rounded" />
+              <div className="h-1 w-5/6 bg-zinc-800 rounded" />
+            </div>
+          </div>
+          <div className="mt-2 text-[6px] text-zinc-600 flex justify-between select-none">
+            <span>Template: Premium Minimalist</span>
+            <span className="text-electric-blue font-bold">READY TO EXPORT</span>
+          </div>
+        </div>
+      ),
+      caseStudy: {
+        problem:
+          "A major problem candidates face is configuring structural spacing in Microsoft Word/PDF tools that breaks easily on simple edits, leading to ATS scanner issues.",
+        solution:
+          "Engineered a dedicated CSS printing grid with strict size metrics. Standardizing print margins guarantees a clean single-page PDF output directly from standard browser print controls.",
+        architecture: [
+          "HTML document structural trees mapped to local input fields.",
+          "CSS layout engine utilizing strict flex alignments to prevent text overlapping.",
+          "JavaScript handlers parsing details on input change triggers.",
+        ],
+      },
+    },
+    {
+      id: "elearning",
+      title: "Responsive E-Learning Portal",
+      category: "frontend",
+      description:
+        "A beautiful, responsive education portal offering course discovered navigation, lecture modules, and interactive certifications grids.",
+      tech: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+      features: [
+        "Responsive grid layout adapts to Mobile, Tablet, and Desktop screens",
+        "Interactive course playlists and lecture cards",
+        "Hosted live on GitHub Pages for optimal fast content delivery",
+      ],
+      github: "https://github.com/karthik062004/elearningwebsite.github.io",
+      demo: "https://karthik062004.github.io/elearningwebsite.github.io/",
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#09090b] p-3 flex flex-col justify-between font-mono text-[8px] text-zinc-500 overflow-hidden">
+          <div className="flex justify-between items-center bg-zinc-950 p-2 rounded border border-zinc-800 mb-2">
+            <span className="text-zinc-200 font-bold flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-purple" /> EdLearn
+            </span>
+            <span className="text-zinc-600">4 Classes enrolled</span>
+          </div>
+          <div className="grid grid-cols-3 gap-2 flex-1 items-stretch">
+            <div className="border border-zinc-800 bg-zinc-950 p-1.5 rounded flex flex-col justify-between">
+              <div className="h-1.5 w-6 bg-purple/30 rounded" />
+              <div className="h-4 w-full bg-zinc-900 rounded border border-zinc-850 mt-1 flex items-center justify-center">
+                <Play className="w-2 h-2 text-purple" />
+              </div>
+            </div>
+            <div className="border border-zinc-800 bg-zinc-950 p-1.5 rounded flex flex-col justify-between">
+              <div className="h-1.5 w-8 bg-zinc-800 rounded" />
+              <div className="h-4 w-full bg-zinc-900 rounded border border-zinc-850 mt-1" />
+            </div>
+            <div className="border border-zinc-800 bg-zinc-950 p-1.5 rounded flex flex-col justify-between">
+              <div className="h-1.5 w-10 bg-zinc-800 rounded" />
+              <div className="h-4 w-full bg-zinc-900 rounded border border-zinc-850 mt-1" />
+            </div>
+          </div>
+        </div>
+      ),
+      caseStudy: {
+        problem:
+          "Traditional educational websites suffer from heavy bundle weights and loading delays, rendering content unusable on low-bandwidth rural connections.",
+        solution:
+          "Rebuilt the client layer using optimized vanilla elements to eliminate runtime overhead. The entire application bundle loads instantly and functions reliably on low-tier mobile networks.",
+        architecture: [
+          "Static, minified HTML structure serving optimized media nodes.",
+          "Vanilla styling modules delivering 60fps animations with zero style packages.",
+          "GitHub actions pipeline for automated, fast static deployments.",
+        ],
+      },
+    },
+
+    // --- CYBER SECURITY ---
+    {
+      id: "dorkmaster",
+      title: "DorkMaster OSINT",
+      category: "cybersecurity",
+      tag: "Threat Recon Platform",
+      featured: true,
+      description:
+        "DorkMaster OSINT is an advanced cybersecurity platform that simplifies Google Dorking and intelligence gathering. Instead of scraping Google, it generates valid search queries and targets direct scans across WHOIS, Wayback, Censys, and Shodan.",
+      tech: ["FastAPI", "SQLite", "JWT Auth", "Docker", "Next.js", "TailwindCSS", "Framer Motion"],
+      features: [
+        "Visual query builder supporting 1000+ indexed Google Dorks",
+        "Platform integrations with Shodan, Wayback, AbuseIPDB, Censys, and WHOIS",
+        "Local risk score engine and syntax query validators",
+        "Threat Intelligence Dashboard built with a responsive Dark Hacker UI",
+        "Automated rules engine powered by Gemini AI search adapter suggestions",
+      ],
+      github: "https://github.com/karthik062004/google-dorking",
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#050505] p-3 flex flex-col justify-between font-mono text-[9px] text-[#00ff66] overflow-hidden border border-[#00ff66]/20">
+          {/* Hacker Terminal Title */}
+          <div className="flex justify-between items-center border-b border-[#00ff66]/20 pb-1.5">
+            <span className="flex items-center gap-1.5 text-xs text-[#00ff66] font-bold text-glow-green">
+              <Shield className="w-3.5 h-3.5 text-[#00ff66]" /> DorkMaster
+            </span>
+            <span className="text-[7px] text-[#00ff66]/60">RULES: LOADED</span>
+          </div>
+          {/* OSINT Query Visualizer */}
+          <div className="flex-1 flex flex-col justify-center gap-2">
+            <div className="p-2 border border-[#00ff66]/20 bg-[#020d04] rounded">
+              <div className="text-[7px] text-[#00ff66]/50">GENERATED QUERY:</div>
+              <div className="text-[8px] break-all select-all font-bold">
+                site:*.target.com filetype:sql "password" | "db_user"
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div className="p-1.5 border border-[#00ff66]/10 bg-black/60 rounded flex justify-between items-center">
+                <span>Shodan Scan</span>
+                <span className="text-[7px] bg-[#00ff66]/10 px-1 py-0.2 rounded">OK</span>
+              </div>
+              <div className="p-1.5 border border-[#00ff66]/10 bg-black/60 rounded flex justify-between items-center">
+                <span>Risk score</span>
+                <span className="text-yellow-400 font-bold">HIGH (8.4)</span>
+              </div>
+            </div>
+          </div>
+          <div className="text-[6px] text-[#00ff66]/40 flex justify-between select-none">
+            <span>Zero-Scraping Policy active</span>
+            <span>Target: target.com</span>
+          </div>
+        </div>
+      ),
+      caseStudy: {
+        problem:
+          "Traditional web scraping scripts targeting search engines violate TOS policies and lead to IP blocking, interrupting critical vulnerability reconnaissance.",
+        solution:
+          "Developed a visual search logic adapter that lets security analysts build nested logic arrays, translate them to valid, validated Google Dork syntax, and securely open direct queries in the browser.",
+        architecture: [
+          "FastAPI backend engine hosting risk grading rules.",
+          "Next.js app router client delivering terminal UI.",
+          "SQLite JWT Session records storing custom dork structures.",
+        ],
+      },
+    },
+
+    // --- MACHINE LEARNING ---
+    {
+      id: "spam-email-detector",
+      title: "Spam Email Detector",
+      category: "ml",
+      tag: "AI Security Shield",
+      featured: true,
+      description:
+        "A production-quality machine learning classification gateway that isolates spam and phishing emails. Built with an automated model search pipeline, custom NLP token preprocessing, structural meta-features extraction, and an on-the-fly Explainable AI (XAI) engine.",
+      tech: ["Python", "Flask", "Scikit-Learn", "NLTK", "SQLite", "Docker", "FPDF2"],
+      features: [
+        "Interactive analytics and cross-validation training leaderboard",
+        "Explainable AI (XAI) word-token contribution calculations",
+        "Bulk drag-and-drop parsing for EML, CSV, XLSX, and TXT files",
+        "Automated model comparison electing a Linear SVM with 98.7% test accuracy",
+        "SQLite-backed audit trail and custom PDF scan report generator",
+      ],
+      github: "https://github.com/karthik062004/SpamEmailDetector",
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#050505] p-3 flex flex-col justify-between font-mono text-[9px] text-[#818cf8] overflow-hidden border border-[#818cf8]/20">
+          <div className="flex justify-between items-center border-b border-zinc-800 pb-1.5">
+            <span className="flex items-center gap-1.5 text-xs text-[#818cf8] font-bold">
+              <Brain className="w-3.5 h-3.5 text-[#818cf8]" /> AntiSpam AI
+            </span>
+            <span className="text-[7px] text-green-400 font-bold">ACCURACY: 98.7%</span>
+          </div>
+          <div className="flex-1 flex flex-col justify-center gap-2">
+            <div className="p-2 border border-red-500/20 bg-red-950/20 rounded">
+              <div className="text-[7px] text-red-400">EMAIL CLASSIFICATION: SPAM</div>
+              <div className="text-[8px] text-zinc-300 truncate">
+                "Urgent: Claim your $5000 Amazon Gift Card..."
+              </div>
+            </div>
+            <div className="flex gap-1.5">
+              <span className="bg-red-500/10 text-red-400 px-1 py-0.2 rounded border border-red-500/20">lottery ▲0.48</span>
+              <span className="bg-red-500/10 text-red-400 px-1 py-0.2 rounded border border-red-500/20">claim ▲0.31</span>
+            </div>
+          </div>
+          <div className="text-[6px] text-zinc-500">Inference: 12.4ms | Linear SVM</div>
+        </div>
+      ),
+      caseStudy: {
+        problem:
+          "Traditional heuristic filters fail to parse adversarial spam adjustments, allowing malware payloads and social engineering scams to bypass inbox defenses.",
+        solution:
+          "Engineered a fully preprocessed text classifier stacking TF-IDF weights and normalized meta-features, delivering high-margin separation and explainable model coefficients.",
+        architecture: [
+          "Automated NLTK lemmatization pipeline.",
+          "Linear SVM model classifier optimized via grid cross-validation.",
+          "Flask API engine with custom token CSRF checks and rate limiters.",
+        ],
+      },
+    },
+  ];
+
+  const filteredProjects = projects.filter(
+    (project) => project.category === activeTab
+  );
+
+  return (
+    <section id="projects" className="py-24 relative overflow-hidden bg-[#050505]">
+      {/* Visual neon lines in background */}
+      <div className="absolute top-0 left-1/3 w-[1px] h-full bg-gradient-to-b from-transparent via-zinc-900 to-transparent pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
+        {/* Section Heading */}
+        <div className="mb-16 space-y-4">
+          <div className="flex items-center gap-2 font-mono text-xs text-purple">
+            <span>03 //</span>
+            <span>PORTFOLIO SHOWCASE</span>
+          </div>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
+            Projects
+          </h2>
+          <div className="h-[2px] w-20 bg-gradient-to-r from-purple to-neon-green" />
+        </div>
+
+        {/* Categories Navigation Tab */}
+        <div className="flex items-center justify-center border-b border-zinc-900 mb-12">
+          <div className="flex items-center gap-1 sm:gap-4 pb-0.5">
+            {[
+              { id: "frontend", label: "1 FRONTEND" },
+              { id: "cybersecurity", label: "2 CYBER SECURITY" },
+              { id: "ml", label: "3 MACHINE LEARNING" },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`px-4 py-3 rounded-t-lg text-xs font-mono tracking-wider transition-all cursor-pointer relative hoverable ${
+                  activeTab === tab.id
+                    ? "text-zinc-100 font-bold"
+                    : "text-zinc-500 hover:text-zinc-300"
+                }`}
+              >
+                {tab.label}
+                {activeTab === tab.id && (
+                  <motion.div
+                    layoutId="activeTabUnderline"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-purple via-electric-blue to-neon-green"
+                  />
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Projects Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {filteredProjects.map((project) => (
+            <motion.div
+              key={project.id}
+              layout
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="group"
+            >
+              <Card3D className="h-full">
+                <div className="glass-card rounded-xl border border-zinc-800/80 bg-zinc-950/40 overflow-hidden flex flex-col justify-between h-full group hover:shadow-2xl hover:shadow-zinc-900/50 transition-all duration-300">
+                  
+                  {/* Top graphic block */}
+                  <div className="h-48 relative border-b border-zinc-900 overflow-hidden">
+                    {project.visualMockup}
+                    {/* Animated hover gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none" />
+                    
+                    {/* Featured project badge overlay */}
+                    {project.tag && (
+                      <span className="absolute top-3 left-3 bg-[#0a0a0c]/80 border border-zinc-800 backdrop-blur text-[10px] text-zinc-300 font-mono px-2 py-0.5 rounded-full flex items-center gap-1 select-none">
+                        <Sparkles className="w-3 h-3 text-neon-green" />
+                        {project.tag}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Body Content */}
+                  <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                    <div className="space-y-3">
+                      <h3 className="text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-zinc-400 leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div className="space-y-4 pt-2">
+                      {/* Tech stack badges */}
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tech.map((badge) => (
+                          <span
+                            key={badge}
+                            className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-850 text-[10px] font-mono text-zinc-400"
+                          >
+                            {badge}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Footer Actions */}
+                      <div className="flex items-center gap-3 pt-3 border-t border-zinc-900 text-xs">
+                        {project.github && (
+                          <a
+                            href={project.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-3 py-1.5 rounded bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-850 border border-zinc-800 flex items-center gap-1.5 hoverable"
+                          >
+                            <Github className="w-3.5 h-3.5" />
+                            <span>Code</span>
+                          </a>
+                        )}
+                        {project.demo && (
+                          <a
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-3 py-1.5 rounded bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-850 border border-zinc-800 flex items-center gap-1.5 hoverable"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5 text-electric-blue" />
+                            <span>Demo</span>
+                          </a>
+                        )}
+                        {project.category !== "ml" && (
+                          <button
+                            onClick={() => setSelectedProject(project)}
+                            className="px-3 py-1.5 rounded bg-zinc-100 text-zinc-950 hover:bg-white hover:shadow-lg font-medium flex items-center gap-1.5 cursor-pointer hoverable"
+                          >
+                            <BookOpen className="w-3.5 h-3.5" />
+                            <span>Case Study</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </Card3D>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Case Study Modal Dialog */}
+      <AnimatePresence>
+        {selectedProject && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            {/* Backdrop Blur */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/70 backdrop-blur-md"
+              onClick={() => setSelectedProject(null)}
+            />
+
+            {/* Modal Panel container */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              className="relative w-full max-w-2xl bg-[#0a0a0c] border border-zinc-800 rounded-xl shadow-2xl p-6 md:p-8 z-10 max-h-[85vh] overflow-y-auto space-y-6"
+            >
+              {/* Header */}
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
+                    Project Case Study
+                  </span>
+                  <h3 className="text-xl md:text-2xl font-bold text-white mt-1">
+                    {selectedProject.title}
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="p-1 rounded-lg border border-zinc-800 hover:text-white transition-all hover:bg-zinc-900 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Problem / Solution Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-zinc-900">
+                <div className="space-y-2">
+                  <h4 className="text-xs font-bold text-zinc-400 font-mono flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                    PROBLEM STATEMENT
+                  </h4>
+                  <p className="text-xs text-zinc-400 leading-relaxed bg-zinc-950 p-3 rounded border border-zinc-900">
+                    {selectedProject.caseStudy.problem}
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <h4 className="text-xs font-bold text-zinc-400 font-mono flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-neon-green" />
+                    THE SOLUTION
+                  </h4>
+                  <p className="text-xs text-zinc-400 leading-relaxed bg-zinc-950 p-3 rounded border border-zinc-900">
+                    {selectedProject.caseStudy.solution}
+                  </p>
+                </div>
+              </div>
+
+              {/* Architecture details */}
+              <div className="space-y-3">
+                <h4 className="text-xs font-bold text-zinc-400 font-mono flex items-center gap-1.5">
+                  <Cpu className="w-3.5 h-3.5 text-electric-blue" />
+                  SYSTEM ARCHITECTURE
+                </h4>
+                <div className="bg-zinc-950 p-4 rounded border border-zinc-900 font-mono text-[10px] text-zinc-300 space-y-2 leading-relaxed">
+                  {selectedProject.caseStudy.architecture.map((step, idx) => (
+                    <div key={idx} className="flex gap-2">
+                      <span className="text-electric-blue">{idx + 1}.</span>
+                      <span>{step}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Full list of key features */}
+              <div className="space-y-3">
+                <h4 className="text-xs font-bold text-zinc-400 font-mono flex items-center gap-1.5">
+                  <Terminal className="w-3.5 h-3.5 text-purple" />
+                  KEY CAPABILITIES
+                </h4>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-400">
+                  {selectedProject.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2 bg-zinc-900/20 p-2 border border-zinc-900 rounded">
+                      <span className="text-neon-green font-bold">✓</span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Footer Actions */}
+              <div className="flex justify-end gap-3 pt-6 border-t border-zinc-900">
+                {selectedProject.github && (
+                  <a
+                    href={selectedProject.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-zinc-300 hover:text-white text-xs flex items-center gap-1.5"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>View Repository</span>
+                  </a>
+                )}
+                {selectedProject.demo && (
+                  <a
+                    href={selectedProject.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-850 border border-zinc-800 text-zinc-300 hover:text-white text-xs flex items-center gap-1.5"
+                  >
+                    <ExternalLink className="w-4 h-4 text-electric-blue" />
+                    <span>Live Demo</span>
+                  </a>
+                )}
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="px-4 py-2 rounded-lg bg-zinc-100 text-zinc-950 hover:bg-white text-xs font-medium cursor-pointer"
+                >
+                  Close Case Study
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
