@@ -216,6 +216,70 @@ export default function Projects() {
         ],
       },
     },
+    {
+      id: "doc-converter",
+      title: "Universal Document Converter APK",
+      category: "frontend",
+      tag: "Premium Offline Utility",
+      description:
+        "A robust offline Android application built in Kotlin & Jetpack Compose. Converted a variety of formats (Word, PDF, Excel, HTML, Markdown, CSV, JSON, and Images) completely offline, utilizing advanced parsing engines, optical character recognition (OCR), and background workers.",
+      tech: ["Kotlin", "Jetpack Compose", "Room DB", "WorkManager", "Google ML Kit (OCR)", "Apache POI", "PDFBox"],
+      features: [
+        "Offline formats conversion pipeline (Docx, PDF, XLSX, images, HTML, Markdown, CSV, JSON)",
+        "Google ML Kit Text Recognition handler for OCR camera extraction",
+        "Direct PDF modifications: Merging, splitting, watermarking, signing, and password encryption",
+        "CoroutineWorker background processes logging progress to Room DB",
+        "Built-in offline extractive summarizer using native tokenizers",
+      ],
+      github: "https://github.com/karthik062004/UniversalDocumentConverter",
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#09090b] p-3 flex flex-col justify-between font-mono text-[8px] text-zinc-500 overflow-hidden">
+          {/* Mobile Status Bar */}
+          <div className="flex justify-between items-center text-[7px] text-zinc-400 select-none pb-1.5 border-b border-zinc-900">
+            <span>12:30 PM</span>
+            <span className="flex items-center gap-1">
+              <span>5G</span>
+              <span>100%</span>
+            </span>
+          </div>
+          {/* Phone Content Screen */}
+          <div className="flex-1 flex flex-col justify-between pt-2">
+            <div className="p-2 border border-zinc-800 bg-zinc-950/80 rounded flex flex-col gap-1.5">
+              <span className="text-zinc-200 font-bold text-[8px]">Convert: report.docx</span>
+              <div className="flex justify-between items-center text-[7px] text-zinc-400 bg-zinc-900 p-1.5 rounded border border-zinc-800">
+                <span>Output Format</span>
+                <span className="text-electric-blue font-bold">PDF (.pdf)</span>
+              </div>
+            </div>
+            {/* Conversion Progress */}
+            <div className="p-2 border border-zinc-800 bg-[#00e5ff]/5 rounded mt-2">
+              <div className="flex justify-between text-[7px] text-electric-blue mb-1 select-none">
+                <span>Processing POI-PDFBox...</span>
+                <span>88%</span>
+              </div>
+              <div className="w-full bg-zinc-800 h-1 rounded-full overflow-hidden">
+                <div className="bg-gradient-to-r from-electric-blue to-purple h-full w-[88%]" />
+              </div>
+            </div>
+          </div>
+          <div className="text-[6px] text-zinc-600 flex justify-between select-none pt-1">
+            <span>Status: Background Job</span>
+            <span className="text-neon-green">OFFLINE ENG</span>
+          </div>
+        </div>
+      ),
+      caseStudy: {
+        problem:
+          "Traditional mobile conversion apps rely on remote server uploads, creating high privacy risks for sensitive data and requiring high network bandwidth.",
+        solution:
+          "Ported advanced document engines (Apache POI, PDFBox, Google ML Kit OCR) to run entirely client-side on Android. Integrated Android WorkManager for robust, battery-optimized background execution.",
+        architecture: [
+          "Jetpack Compose UI observing ViewModel states mapped via Room LiveData.",
+          "Apache POI and PDFBox libraries parsing and writing file streams client-side.",
+          "WorkManager executing CoroutineWorkers to handle long-running background pipeline tasks.",
+        ],
+      },
+    },
 
     // --- CYBER SECURITY ---
     {

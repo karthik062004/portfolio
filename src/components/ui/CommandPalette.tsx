@@ -130,7 +130,7 @@ export default function CommandPalette() {
       icon: Linkedin,
       shortcut: "↗ LinkedIn",
       action: () => {
-        window.open("https://linkedin.com/in/karthik062004", "_blank");
+        window.open("https://www.linkedin.com/in/karthik-k-k20/", "_blank");
         setIsOpen(false);
       },
     },
@@ -142,9 +142,9 @@ export default function CommandPalette() {
       title: "Download Resume",
       category: "action",
       icon: GraduationCap,
-      shortcut: "↓ PDF",
+      shortcut: "↓ DOCX",
       action: () => {
-        window.open("https://github.com/karthik062004/resumebuilder", "_blank");
+        window.open("/Karthik_KK_Resume.docx", "_blank");
         setIsOpen(false);
       },
     },

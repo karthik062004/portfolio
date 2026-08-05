@@ -38,7 +38,7 @@ export default function Experience() {
       title: "VAPT & Ethical Hacking Intern",
       subtitle: "Cyber Security Internship",
       organization: "Hackveil Security",
-      date: "2024",
+      date: "June 2026 - August 2026",
       description:
         "Actively conducted Vulnerability Assessment & Penetration Testing (VAPT) audits for web applications. Identified critical security loopholes, audited network nodes, and implemented mitigation fixes using OWASP Top 10 standards.",
       skills: ["Ethical Hacking", "Web Security", "Penetration Testing", "Network Security", "OWASP"],

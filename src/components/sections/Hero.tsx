@@ -151,7 +151,7 @@ export default function Hero() {
               <Github className="w-5 h-5" />
             </a>
             <a
-              href="https://linkedin.com/in/karthik062004"
+              href="https://www.linkedin.com/in/karthik-k-k20/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-zinc-500 hover:text-white transition-colors hoverable"

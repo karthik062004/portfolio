@@ -32,7 +32,7 @@ export default function Contact() {
       if (res.ok) {
         setStatus({ success: data.success });
         setFormData({ name: "", email: "", message: "" });
-        
+
         // Launch premium confetti spray
         confetti({
           particleCount: 100,
@@ -56,7 +56,7 @@ export default function Contact() {
       <div className="absolute top-0 left-1/4 w-[1px] h-full bg-gradient-to-b from-transparent via-zinc-900 to-transparent pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
-        
+
         {/* Section Heading */}
         <div className="mb-16 space-y-4">
           <div className="flex items-center gap-2 font-mono text-xs text-neon-green">
@@ -70,7 +70,7 @@ export default function Contact() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
+
           {/* Left Column: Contact details */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-4">
@@ -145,7 +145,7 @@ export default function Contact() {
               <div className="glass-card p-6 md:p-8 rounded-xl border border-zinc-800 bg-zinc-950/20 relative">
                 {/* Custom glowing accent border on top */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-neon-green via-electric-blue to-purple" />
-                
+
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Name Input */}
                   <div className="space-y-2">
@@ -159,7 +159,7 @@ export default function Contact() {
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
-                      placeholder="John Doe"
+                      placeholder="Enter Your Name"
                       className="w-full px-4 py-3 rounded-lg text-sm text-zinc-100 placeholder-zinc-600 glass-input border border-zinc-850 focus:border-electric-blue focus:shadow-[0_0_15px_rgba(0,229,255,0.1)] outline-none transition-all"
                     />
                   </div>
@@ -176,7 +176,7 @@ export default function Contact() {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="john@example.com"
+                      placeholder="yourname@example.com"
                       className="w-full px-4 py-3 rounded-lg text-sm text-zinc-100 placeholder-zinc-600 glass-input border border-zinc-850 focus:border-electric-blue focus:shadow-[0_0_15px_rgba(0,229,255,0.1)] outline-none transition-all"
                     />
                   </div>

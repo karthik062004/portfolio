@@ -35,7 +35,7 @@ export default function Footer() {
             <Github className="w-4 h-4" />
           </a>
           <a
-            href="https://linkedin.com/in/karthik062004"
+            href="https://www.linkedin.com/in/karthik-k-k20/"
             target="_blank"
             rel="noopener noreferrer"
             className="w-8 h-8 rounded-full border border-zinc-800 bg-zinc-900/40 text-zinc-500 hover:text-zinc-100 hover:border-zinc-700 transition-all flex items-center justify-center hoverable"
