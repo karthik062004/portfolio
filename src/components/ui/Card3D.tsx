@@ -50,7 +50,7 @@ export default function Card3D({ children, className, ...props }: Card3DProps) {
       }}
       {...props}
     >
-      <div style={{ transform: "translateZ(10px)", transformStyle: "preserve-3d" }}>
+      <div className="h-full" style={{ transform: "translateZ(10px)", transformStyle: "preserve-3d" }}>
         {children}
       </div>
     </div>

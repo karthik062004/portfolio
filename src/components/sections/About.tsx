@@ -1,10 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { motion, Variants } from "framer-motion";
 import { Shield, Layout, Brain, Sparkles, Terminal, Code } from "lucide-react";
 import Card3D from "../ui/Card3D";
 
 export default function About() {
+  const [isGrayscale, setIsGrayscale] = useState(true);
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -50,14 +52,21 @@ export default function About() {
           {/* Box 1: Developer Photo (1 column) */}
           <motion.div variants={itemVariants}>
             <Card3D className="h-full">
-              <div className="glass-card rounded-xl border border-zinc-800 h-full overflow-hidden relative group aspect-[3/4] md:aspect-auto md:min-h-[300px]">
+              <div 
+                onClick={() => setIsGrayscale(!isGrayscale)}
+                className="glass-card rounded-xl border border-zinc-800 h-full min-h-[360px] overflow-hidden relative group cursor-pointer flex flex-col"
+              >
                 <img
                   src="/profile.jpg"
                   alt="Karthik K K"
-                  className="w-full h-full object-cover filter grayscale contrast-125 brightness-90 group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-105 transition-all duration-700 ease-out"
+                  className={`w-full h-full object-cover transition-all duration-700 ease-out flex-1 ${
+                    isGrayscale 
+                      ? "grayscale contrast-125 brightness-90 md:group-hover:grayscale-0 md:group-hover:contrast-100" 
+                      : "grayscale-0 contrast-100"
+                  }`}
                 />
                 <div className="absolute inset-0 border border-transparent group-hover:border-electric-blue/40 transition-colors duration-500 rounded-xl pointer-events-none" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black via-black/80 to-transparent flex flex-col justify-end">
+                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black via-black/85 to-transparent flex flex-col justify-end pointer-events-none">
                   <span className="text-xs font-bold text-zinc-100 tracking-wide font-mono uppercase">Karthik K K</span>
                   <span className="text-[10px] text-zinc-500 font-mono">Full Stack Engineer</span>
                 </div>
