@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Karthik K K | Full Stack Developer & Cybersecurity Enthusiast",
   description: "Personal portfolio website of Karthik K K, MCA student, Full Stack Developer, Cybersecurity Enthusiast, and Machine Learning Explorer.",
-  metadataBase: new URL("https://karthik-kk.vercel.app"),
+  metadataBase: new URL("https://karthik-shanks-portfolio.vercel.app"),
   keywords: [
     "Karthik K K",
     "Karthik",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Karthik K K | Portfolio Showcase",
     description: "Discover full-stack web architectures, penetration testing utilities, and intelligence dashboards crafted by Karthik K K.",
-    url: "https://karthik-kk.vercel.app",
+    url: "https://karthik-shanks-portfolio.vercel.app",
     siteName: "Karthik K K Portfolio",
     images: [
       {

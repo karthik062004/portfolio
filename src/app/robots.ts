@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/",
     },
-    sitemap: "https://karthik-kk.vercel.app/sitemap.xml",
+    sitemap: "https://karthik-shanks-portfolio.vercel.app/sitemap.xml",
   };
 }
