@@ -47,11 +47,28 @@ export default function About() {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
-          {/* Box 1: Large Main Bio (Takes 2 columns in desktop) */}
+          {/* Box 1: Developer Photo (1 column) */}
+          <motion.div variants={itemVariants}>
+            <Card3D className="h-full">
+              <div className="glass-card rounded-xl border border-zinc-800 h-full overflow-hidden relative group aspect-[3/4] md:aspect-auto md:min-h-[300px]">
+                <img
+                  src="/profile.jpg"
+                  alt="Karthik K K"
+                  className="w-full h-full object-cover filter grayscale contrast-125 brightness-90 group-hover:grayscale-0 group-hover:contrast-100 group-hover:scale-105 transition-all duration-700 ease-out"
+                />
+                <div className="absolute inset-0 border border-transparent group-hover:border-electric-blue/40 transition-colors duration-500 rounded-xl pointer-events-none" />
+                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black via-black/80 to-transparent flex flex-col justify-end">
+                  <span className="text-xs font-bold text-zinc-100 tracking-wide font-mono uppercase">Karthik K K</span>
+                  <span className="text-[10px] text-zinc-500 font-mono">Full Stack Engineer</span>
+                </div>
+              </div>
+            </Card3D>
+          </motion.div>
+
+          {/* Box 2: Large Main Bio (Takes 2 columns in desktop) */}
           <motion.div variants={itemVariants} className="md:col-span-2">
             <Card3D className="h-full">
               <div className="glass-card p-8 rounded-xl border border-zinc-800 h-full flex flex-col justify-between relative overflow-hidden group">
-                {/* Glow overlay */}
                 <div className="absolute inset-0 bg-radial-gradient from-neon-green/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 
                 <div className="space-y-6">
@@ -86,7 +103,7 @@ export default function About() {
             </Card3D>
           </motion.div>
 
-          {/* Box 2: Cybersecurity (1 column) */}
+          {/* Box 3: Cybersecurity (1 column) */}
           <motion.div variants={itemVariants}>
             <Card3D className="h-full">
               <div className="glass-card p-8 rounded-xl border border-zinc-800 h-full flex flex-col justify-between relative overflow-hidden group">
@@ -127,7 +144,7 @@ export default function About() {
             </Card3D>
           </motion.div>
 
-          {/* Box 3: Web Engineering (1 column) */}
+          {/* Box 4: Web Engineering (1 column) */}
           <motion.div variants={itemVariants}>
             <Card3D className="h-full">
               <div className="glass-card p-8 rounded-xl border border-zinc-800 h-full flex flex-col justify-between relative overflow-hidden group">
@@ -168,8 +185,8 @@ export default function About() {
             </Card3D>
           </motion.div>
 
-          {/* Box 4: ML & AI (Takes 2 columns in desktop) */}
-          <motion.div variants={itemVariants} className="md:col-span-2">
+          {/* Box 5: ML & AI (1 column) */}
+          <motion.div variants={itemVariants}>
             <Card3D className="h-full">
               <div className="glass-card p-8 rounded-xl border border-zinc-800 h-full flex flex-col justify-between relative overflow-hidden group">
                 <div className="absolute inset-0 bg-radial-gradient from-neon-green/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -182,27 +199,22 @@ export default function About() {
                     <span className="text-[10px] font-mono text-zinc-500">AI PIPELINES</span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-3">
-                      <h3 className="text-lg font-semibold text-zinc-100">Machine Learning & AI</h3>
-                      <p className="text-xs text-zinc-400 leading-relaxed">
-                        Interested in building predictive analytics, intelligence pipelines, and automation tools using modern frameworks.
-                      </p>
-                    </div>
-                    <div className="flex flex-col justify-center space-y-2.5 font-mono text-xs p-4 bg-zinc-900/30 border border-zinc-850 rounded-lg">
-                      <div className="flex justify-between">
-                        <span className="text-zinc-500">Frameworks:</span>
-                        <span className="text-zinc-200">TensorFlow, Scikit-Learn</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-zinc-500">Data Analytics:</span>
-                        <span className="text-zinc-200">Pandas, NumPy</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-zinc-500">Models:</span>
-                        <span className="text-zinc-200">Classification, Regression</span>
-                      </div>
-                    </div>
+                  <div className="space-y-3">
+                    <h3 className="text-lg font-semibold text-zinc-100">Machine Learning & AI</h3>
+                    <p className="text-xs text-zinc-400 leading-relaxed">
+                      Building predictive analytics, intelligence pipelines, and automation tools using modern frameworks.
+                    </p>
+                    <ul className="space-y-2 text-xs text-zinc-300 font-mono font-medium">
+                      <li className="flex items-center gap-2">
+                        <span className="text-neon-green">&gt;</span> TensorFlow, Scikit-Learn
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="text-neon-green">&gt;</span> Pandas, NumPy, NLTK
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="text-neon-green">&gt;</span> Classification, Regression, XAI
+                      </li>
+                    </ul>
                   </div>
                 </div>
 
