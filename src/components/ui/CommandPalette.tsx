@@ -142,9 +142,9 @@ export default function CommandPalette() {
       title: "Download Resume",
       category: "action",
       icon: GraduationCap,
-      shortcut: "↓ DOCX",
+      shortcut: "↓ PDF",
       action: () => {
-        window.open("/Karthik_KK_Resume.docx", "_blank");
+        window.open("/Karthik_KK_Resume.pdf", "_blank");
         setIsOpen(false);
       },
     },

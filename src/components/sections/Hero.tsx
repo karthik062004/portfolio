@@ -125,8 +125,8 @@ export default function Hero() {
             </a>
             
             <a
-              href="/Karthik_KK_Resume.docx"
-              download="Karthik_KK_Resume.docx"
+              href="/Karthik_KK_Resume.pdf"
+              download="Karthik_KK_Resume.pdf"
               className="px-6 py-3 rounded-lg border border-zinc-800 bg-zinc-950/60 text-zinc-300 font-medium text-sm flex items-center justify-center gap-2 hover:text-white hover:border-zinc-700 hover:bg-zinc-900/20 transition-all hoverable"
             >
               <Download className="w-4 h-4 text-electric-blue" />
