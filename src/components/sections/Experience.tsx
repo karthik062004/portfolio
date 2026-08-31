@@ -25,7 +25,7 @@ export default function Experience() {
       title: "Master of Computer Applications (MCA)",
       subtitle: "Postgraduate Degree",
       organization: "Current Studies",
-      date: "2024 - Present",
+      date: "2025 - Present",
       description:
         "Focused on advanced software engineering paradigms, database architectures, machine learning models, and cybersecurity operations. Building high-level web projects and exploring AI solutions.",
       skills: ["Advanced Java", "Web Technologies", "Machine Learning", "Software Architectures"],
@@ -51,7 +51,7 @@ export default function Experience() {
       title: "Bachelor of Computer Applications (BCA)",
       subtitle: "Undergraduate Degree",
       organization: "Graduated",
-      date: "2021 - 2024",
+      date: "2022 - 2025",
       description:
         "Gained a strong foundation in computer science, software development, data structures, and database management. Developed custom desktop applications and web portals.",
       skills: ["C", "C++", "Java", "Python", "SQL", "HTML & CSS"],
