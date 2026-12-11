@@ -10,6 +10,7 @@ export default function Card3D({ children, className, ...props }: Card3DProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
+  const [spot, setSpot] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = cardRef.current;
@@ -19,23 +20,29 @@ export default function Card3D({ children, className, ...props }: Card3DProps) {
     const width = rect.width;
     const height = rect.height;
 
-    // Mouse coordinates relative to card center
-    const mouseX = e.clientX - rect.left - width / 2;
-    const mouseY = e.clientY - rect.top - height / 2;
+    const relX = e.clientX - rect.left;
+    const relY = e.clientY - rect.top;
 
-    // Max rotation angles (degrees)
-    const maxRotate = 8;
+    const mouseX = relX - width / 2;
+    const mouseY = relY - height / 2;
 
+    const maxRotate = 4;
     const rX = -(mouseY / (height / 2)) * maxRotate;
     const rY = (mouseX / (width / 2)) * maxRotate;
 
     setRotateX(rX);
     setRotateY(rY);
+    setSpot({
+      x: (relX / width) * 100,
+      y: (relY / height) * 100,
+      opacity: 1,
+    });
   };
 
   const handleMouseLeave = () => {
     setRotateX(0);
     setRotateY(0);
+    setSpot((prev) => ({ ...prev, opacity: 0 }));
   };
 
   return (
@@ -43,14 +50,22 @@ export default function Card3D({ children, className, ...props }: Card3DProps) {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`transition-transform duration-200 ease-out ${className || ""}`}
+      className={`relative transition-transform duration-200 ease-out ${className || ""}`}
       style={{
-        transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
+        transform: `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
         transformStyle: "preserve-3d",
       }}
       {...props}
     >
-      <div className="h-full" style={{ transform: "translateZ(10px)", transformStyle: "preserve-3d" }}>
+      {/* Crisp mouse-following surface sheen */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-xl transition-opacity duration-300 z-10"
+        style={{
+          opacity: spot.opacity,
+          background: `radial-gradient(320px circle at ${spot.x}% ${spot.y}%, rgba(0, 229, 255, 0.08), transparent 70%)`,
+        }}
+      />
+      <div className="h-full" style={{ transform: "translateZ(6px)", transformStyle: "preserve-3d" }}>
         {children}
       </div>
     </div>

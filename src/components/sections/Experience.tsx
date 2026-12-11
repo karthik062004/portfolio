@@ -15,6 +15,7 @@ interface TimelineItem {
   skills?: string[];
   icon: React.ComponentType<{ className?: string }>;
   color: string;
+  badgeColor: string;
 }
 
 export default function Experience() {
@@ -30,7 +31,8 @@ export default function Experience() {
         "Focused on advanced software engineering paradigms, database architectures, machine learning models, AWS cloud, and cybersecurity operations. Building full-stack projects and exploring AI solutions.",
       skills: ["Advanced Java", "Web Technologies", "Machine Learning", "AWS Cloud", "Software Architectures"],
       icon: GraduationCap,
-      color: "text-purple border-purple/30 bg-purple/10",
+      color: "text-purple border-purple/40 bg-purple/10",
+      badgeColor: "text-purple border-purple/30 bg-purple/10",
     },
     {
       id: "aws-internship",
@@ -43,7 +45,8 @@ export default function Experience() {
         "Completed a project-based internship on AWS (VPC, EC2, S3, IAM, CloudWatch/SNS) and applied it to a secure web deployment on Linux.",
       skills: ["AWS", "VPC", "EC2", "S3", "IAM", "CloudWatch", "SNS", "Linux"],
       icon: Cloud,
-      color: "text-electric-blue border-electric-blue/30 bg-electric-blue/10",
+      color: "text-electric-blue border-electric-blue/40 bg-electric-blue/10",
+      badgeColor: "text-electric-blue border-electric-blue/30 bg-electric-blue/10",
     },
     {
       id: "internship",
@@ -56,7 +59,8 @@ export default function Experience() {
         "Actively conducted Vulnerability Assessment & Penetration Testing (VAPT) audits for web applications. Helped fix 12+ categories of high-risk vulnerabilities, reviewed 15+ threat vectors, and audited 8 network setups for compliance with OWASP security standards.",
       skills: ["Ethical Hacking", "Web Security", "Penetration Testing", "Network Security", "OWASP"],
       icon: Briefcase,
-      color: "text-neon-green border-neon-green/30 bg-neon-green/10",
+      color: "text-neon-green border-neon-green/40 bg-neon-green/10",
+      badgeColor: "text-neon-green border-neon-green/30 bg-neon-green/10",
     },
     {
       id: "bca",
@@ -69,7 +73,8 @@ export default function Experience() {
         "Gained a strong foundation in computer science, software development, data structures, and database management. Developed custom desktop applications and web portals.",
       skills: ["C", "C++", "Java", "Python", "SQL", "HTML & CSS"],
       icon: GraduationCap,
-      color: "text-electric-blue border-electric-blue/30 bg-electric-blue/10",
+      color: "text-electric-blue border-electric-blue/40 bg-electric-blue/10",
+      badgeColor: "text-electric-blue border-electric-blue/30 bg-electric-blue/10",
     },
     {
       id: "security-training",
@@ -82,7 +87,8 @@ export default function Experience() {
         "Completed exhaustive hands-on labs in penetration testing, threat hunting, Google Dorking methodologies, metadata extraction, and security network analysis using standard industry suites.",
       skills: ["Burp Suite", "Nmap", "Wireshark", "Linux Shell", "OSINT"],
       icon: ShieldCheck,
-      color: "text-purple border-purple/30 bg-purple/10",
+      color: "text-purple border-purple/40 bg-purple/10",
+      badgeColor: "text-purple border-purple/30 bg-purple/10",
     },
     {
       id: "hackathons",
@@ -95,85 +101,90 @@ export default function Experience() {
         "Participated in competitive programming hackathons and cybersecurity CTFs. Solved challenges in cryptography, reverse engineering, web exploitation, and network packet analysis.",
       skills: ["Exploits", "Cryptography", "Network Packet Analysis", "Teamwork"],
       icon: Trophy,
-      color: "text-neon-green border-neon-green/30 bg-neon-green/10",
+      color: "text-neon-green border-neon-green/40 bg-neon-green/10",
+      badgeColor: "text-neon-green border-neon-green/30 bg-neon-green/10",
     },
   ];
 
   return (
-    <section id="experience" className="py-24 relative overflow-hidden bg-[#050505]">
-      {/* Decorative vertical lines */}
-      <div className="absolute top-0 right-1/3 w-[1px] h-full bg-gradient-to-b from-transparent via-zinc-900 to-transparent pointer-events-none" />
-
+    <section id="experience" className="py-24 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
-        
         {/* Section Heading */}
-        <div className="mb-16 space-y-4">
-          <div className="flex items-center gap-2 font-mono text-xs text-neon-green">
+        <div className="mb-14 space-y-3">
+          <div className="flex items-center gap-2 font-mono text-xs text-neon-green tracking-widest uppercase">
             <span>04 //</span>
-            <span>TIMELINE & JOURNEY</span>
+            <span>Timeline &amp; Journey</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-            Experience & Education
-          </h2>
-          <div className="h-[2px] w-20 bg-gradient-to-r from-neon-green to-purple" />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] text-white">
+              Experience &amp; Education
+            </h2>
+            <p className="text-xs font-mono text-zinc-500">
+              Internships, academics &amp; security training
+            </p>
+          </div>
+          <div className="h-[2px] w-24 bg-gradient-to-r from-neon-green via-purple to-transparent" />
         </div>
 
-        {/* Timeline wrapper */}
-        <div className="relative border-l border-zinc-800 ml-4 md:ml-6 pl-6 md:pl-10 space-y-12">
+        {/* Precision Timeline */}
+        <div className="relative border-l border-zinc-800 ml-3 sm:ml-6 pl-6 sm:pl-10 space-y-8">
           {timelineItems.map((item, idx) => {
             const Icon = item.icon;
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -16 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="relative"
               >
-                {/* Visual node dot indicator */}
+                {/* Timeline node icon */}
                 <div
-                  className={`absolute -left-[35px] md:-left-[51px] top-1 w-6 h-6 rounded-full border flex items-center justify-center z-10 bg-[#050505] ${item.color}`}
+                  className={`absolute -left-[37px] sm:-left-[53px] top-6 w-6 h-6 rounded-full border flex items-center justify-center z-10 bg-[#050507] ${item.color}`}
                 >
                   <Icon className="w-3.5 h-3.5" />
                 </div>
 
-                {/* Content Card */}
                 <Card3D>
-                  <div className="glass-card p-6 md:p-8 rounded-xl border border-zinc-800/80 bg-zinc-950/30 space-y-4 relative group">
-                    {/* Glowing highlight trail */}
-                    <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-zinc-800 to-transparent group-hover:via-electric-blue/40 transition-all duration-300" />
-                    
-                    {/* Header info */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div>
-                        <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-                          {item.type} — {item.organization}
-                        </span>
-                        <h3 className="text-lg font-bold text-zinc-100 mt-0.5 group-hover:text-white transition-colors">
+                  <div className="glass-card p-6 sm:p-7 rounded-2xl border border-zinc-800/80 space-y-4 relative group overflow-hidden">
+                    <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-zinc-700/70 to-transparent group-hover:via-electric-blue/60 transition-all duration-300" />
+
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md border ${item.badgeColor}`}
+                          >
+                            {item.type}
+                          </span>
+                          <span className="text-xs font-mono text-zinc-400">
+                            {item.organization}
+                          </span>
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-bold text-zinc-100 pt-1 group-hover:text-white transition-colors tracking-tight">
                           {item.title}
                         </h3>
                         <p className="text-xs text-zinc-400 font-medium">
                           {item.subtitle}
                         </p>
                       </div>
-                      <span className="text-xs text-zinc-500 font-mono bg-zinc-900 border border-zinc-850 px-2.5 py-1 rounded w-fit sm:self-start">
+
+                      <span className="text-xs text-zinc-300 font-mono bg-[#0c0c12] border border-zinc-800 px-3 py-1.5 rounded-xl w-fit shrink-0">
                         {item.date}
                       </span>
                     </div>
 
-                    {/* Paragraph */}
-                    <p className="text-xs md:text-sm text-zinc-400 leading-relaxed max-w-2xl">
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-3xl">
                       {item.description}
                     </p>
 
-                    {/* Skill Tags */}
                     {item.skills && (
-                      <div className="flex flex-wrap gap-1.5 pt-2">
+                      <div className="flex flex-wrap gap-1.5 pt-1">
                         {item.skills.map((skill) => (
                           <span
                             key={skill}
-                            className="px-2 py-0.5 rounded bg-zinc-950 border border-zinc-900 text-[10px] font-mono text-zinc-300"
+                            className="px-2.5 py-1 rounded-lg bg-[#0c0c12] border border-zinc-800/90 text-[10px] font-mono text-zinc-300"
                           >
                             {skill}
                           </span>
@@ -186,7 +197,6 @@ export default function Experience() {
             );
           })}
         </div>
-
       </div>
     </section>
   );

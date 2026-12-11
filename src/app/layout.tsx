@@ -77,7 +77,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-[#050505] text-[#f5f5f7]">
+      <body className="min-h-full flex flex-col bg-[#050507] text-[#f5f5f7]">
         {/* Scroll Progress Glow Bar */}
         <ScrollProgress />
         

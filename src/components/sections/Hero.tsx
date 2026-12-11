@@ -2,24 +2,27 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, ArrowRight, Download, Terminal, Shield, Brain } from "lucide-react";
+import { Mail, ArrowRight, Download, Terminal, Shield, Brain, Cloud } from "lucide-react";
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from "@/components/ui/BrandIcons";
+
+type ConsoleTab = "profile" | "cloud" | "security";
 
 export default function Hero() {
   const [text, setText] = useState("");
   const [roleIndex, setRoleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [activeConsoleTab, setActiveConsoleTab] = useState<ConsoleTab>("profile");
 
   const roles = [
-    "Full Stack Developer",
-    "Cybersecurity Enthusiast",
-    "Machine Learning Explorer",
-    "Python Developer",
+    "Full Stack Engineer",
+    "AWS Cloud Architect",
+    "VAPT & Security Analyst",
+    "AI & ML Developer",
   ];
 
-  const typingSpeed = 80;
+  const typingSpeed = 75;
   const deletingSpeed = 40;
-  const delayBetweenRoles = 1500;
+  const delayBetweenRoles = 1600;
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
@@ -50,228 +53,312 @@ export default function Hero() {
     document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const stats = [
+    { label: "Projects Built", value: "14+", accent: "text-electric-blue" },
+    { label: "Internships", value: "02", accent: "text-neon-green" },
+    { label: "Certifications", value: "06", accent: "text-purple" },
+    { label: "MCA CGPA", value: "8.5", accent: "text-zinc-100" },
+  ];
+
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center pt-24 pb-16 relative overflow-hidden mesh-gradient"
+      className="min-h-screen flex items-center justify-center pt-28 sm:pt-32 pb-16 relative overflow-hidden mesh-gradient"
     >
-      <div className="max-w-6xl mx-auto px-4 md:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-        
+      <div className="max-w-6xl mx-auto px-4 md:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
         {/* Left Content Side */}
         <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-900/30 text-xs text-zinc-400 w-fit"
+            transition={{ duration: 0.45 }}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-zinc-800 bg-[#0a0a0f] text-[11px] font-mono text-zinc-300 w-fit"
           >
-            <span className="w-2 h-2 rounded-full bg-neon-green animate-pulse" />
-            <span>Open for collaborations</span>
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-neon-green opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-neon-green" />
+            </span>
+            <span>OPEN FOR SDE, CLOUD &amp; SECURITY ROLES</span>
           </motion.div>
 
           <div className="space-y-3">
             <motion.p
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-zinc-400 font-mono text-sm tracking-wider"
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="text-zinc-500 font-mono text-xs sm:text-sm tracking-[0.2em] uppercase"
             >
-              Hello, I'm
+              00 // Engineer • Builder • Defender
             </motion.p>
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white"
+              transition={{ duration: 0.55, delay: 0.14 }}
+              className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] text-white leading-[1.05]"
             >
-              Karthik K K
+              Karthik{" "}
+              <span className="bg-gradient-to-r from-white via-zinc-200 to-zinc-500 bg-clip-text text-transparent">
+                K K
+              </span>
             </motion.h1>
             <motion.div
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              transition={{ duration: 0.45, delay: 0.2 }}
               className="h-8 md:h-10 flex items-center"
             >
-              <span className="text-xl md:text-2xl font-mono bg-gradient-to-r from-neon-green via-electric-blue to-purple bg-clip-text text-transparent font-semibold">
+              <span className="text-lg sm:text-xl md:text-2xl font-mono bg-gradient-to-r from-neon-green via-electric-blue to-purple bg-clip-text text-transparent font-semibold">
                 {text}
               </span>
-              <span className="w-1.5 h-6 md:h-8 bg-electric-blue ml-1.5 animate-pulse" />
+              <span className="w-2 h-5 md:h-7 bg-electric-blue ml-1.5 animate-pulse rounded-xs" />
             </motion.div>
           </div>
 
           <motion.p
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="text-sm md:text-base text-zinc-400 max-w-lg leading-relaxed"
+            transition={{ duration: 0.45, delay: 0.28 }}
+            className="text-sm md:text-base text-zinc-400 max-w-xl leading-relaxed"
           >
-            MCA student and full-stack developer bridging the gap between web architecture, machine learning systems, and secure application environments.
+            MCA student and full-stack developer building resilient cloud architectures on AWS, offline Android utilities, AI/ML pipelines, and OWASP-hardened security systems.
           </motion.p>
+
+          {/* Metrics Strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.34 }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1"
+          >
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-zinc-800/90 bg-[#09090d] px-3.5 py-2.5 flex flex-col justify-between"
+              >
+                <span className={`text-lg sm:text-xl font-bold font-mono tracking-tight ${stat.accent}`}>
+                  {stat.value}
+                </span>
+                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </motion.div>
 
           {/* CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4 pt-2"
+            transition={{ duration: 0.45, delay: 0.4 }}
+            className="flex flex-col sm:flex-row gap-3.5 pt-2"
           >
             <a
               href="#projects"
               onClick={handleScrollToProjects}
-              className="px-6 py-3 rounded-lg bg-zinc-100 text-zinc-950 font-medium text-sm flex items-center justify-center gap-2 hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all hoverable"
+              className="px-6 py-3.5 rounded-xl bg-zinc-100 text-zinc-950 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-white hover:shadow-[0_0_24px_rgba(255,255,255,0.18)] transition-all hoverable"
             >
-              <span>View Projects</span>
+              <span>Explore Projects</span>
               <ArrowRight className="w-4 h-4" />
             </a>
-            
+
             <a
               href="/Karthik_KK_Resume.pdf"
               download="Karthik_KK_Resume.pdf"
-              className="px-6 py-3 rounded-lg border border-zinc-800 bg-zinc-950/60 text-zinc-300 font-medium text-sm flex items-center justify-center gap-2 hover:text-white hover:border-zinc-700 hover:bg-zinc-900/20 transition-all hoverable"
+              className="px-6 py-3.5 rounded-xl border border-zinc-800 bg-[#0a0a0f] text-zinc-200 font-medium text-sm flex items-center justify-center gap-2 hover:text-white hover:border-electric-blue/50 hover:bg-zinc-900 transition-all hoverable"
             >
               <Download className="w-4 h-4 text-electric-blue" />
               <span>Download Resume</span>
             </a>
           </motion.div>
 
-          {/* Social icons */}
+          {/* Social Links */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="flex items-center gap-5 pt-4"
+            transition={{ duration: 0.45, delay: 0.48 }}
+            className="flex items-center gap-3 pt-2"
           >
             <a
               href="https://github.com/karthik062004"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-500 hover:text-white transition-colors hoverable"
+              className="px-3.5 py-2 rounded-lg border border-zinc-800/80 bg-[#09090d] text-zinc-400 hover:text-white hover:border-zinc-700 transition-all flex items-center gap-2 text-xs font-mono hoverable"
               title="GitHub"
             >
-              <Github className="w-5 h-5" />
+              <Github className="w-4 h-4" />
+              <span>GitHub</span>
             </a>
             <a
               href="https://www.linkedin.com/in/karthik-k-k20/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-500 hover:text-white transition-colors hoverable"
+              className="px-3.5 py-2 rounded-lg border border-zinc-800/80 bg-[#09090d] text-zinc-400 hover:text-white hover:border-zinc-700 transition-all flex items-center gap-2 text-xs font-mono hoverable"
               title="LinkedIn"
             >
-              <Linkedin className="w-5 h-5" />
+              <Linkedin className="w-4 h-4 text-electric-blue" />
+              <span>LinkedIn</span>
             </a>
             <a
               href="mailto:karthikgowda8025@gmail.com"
-              className="text-zinc-500 hover:text-white transition-colors hoverable"
+              className="px-3.5 py-2 rounded-lg border border-zinc-800/80 bg-[#09090d] text-zinc-400 hover:text-white hover:border-zinc-700 transition-all flex items-center gap-2 text-xs font-mono hoverable"
               title="Email"
             >
-              <Mail className="w-5 h-5" />
+              <Mail className="w-4 h-4 text-neon-green" />
+              <span>Email</span>
             </a>
           </motion.div>
         </div>
 
-        {/* Right Coding Animation Mockup */}
+        {/* Right Interactive Multi-Tab Console */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
+          transition={{ duration: 0.6, delay: 0.25 }}
           className="lg:col-span-5 relative"
         >
-          {/* Code Editor Window */}
-          <div className="relative glass-card rounded-xl border border-zinc-800 bg-zinc-950/90 shadow-2xl overflow-hidden font-mono text-xs">
-            {/* Header / Window buttons */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-900 bg-zinc-900/30">
-              <div className="flex items-center gap-2">
+          <div className="relative glass-card rounded-2xl border border-zinc-800 overflow-hidden font-mono text-xs">
+            {/* Top gradient accent rule */}
+            <div className="h-[2px] w-full bg-gradient-to-r from-neon-green via-electric-blue to-purple" />
+
+            {/* Window Controls & File Tabs */}
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-zinc-800/80 bg-[#07070b]">
+              <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
                 <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
               </div>
-              <span className="text-[10px] text-zinc-500 select-none flex items-center gap-1">
-                <Terminal className="w-3.5 h-3.5 text-zinc-600" />
-                portfolio.py
+
+              <div className="flex items-center gap-1 bg-zinc-950 border border-zinc-800 rounded-lg p-0.5 text-[10px]">
+                {[
+                  { id: "profile", label: "profile.py" },
+                  { id: "cloud", label: "aws.yml" },
+                  { id: "security", label: "audit.sh" },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveConsoleTab(tab.id as ConsoleTab)}
+                    className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
+                      activeConsoleTab === tab.id
+                        ? "bg-zinc-800 text-white font-semibold"
+                        : "text-zinc-500 hover:text-zinc-300"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive Code Content */}
+            <div className="p-5 min-h-[300px] space-y-2 overflow-x-auto text-[11px] leading-relaxed text-zinc-400 select-none bg-[#09090e]">
+              {activeConsoleTab === "profile" && (
+                <>
+                  <div>
+                    <span className="text-purple">class</span>{" "}
+                    <span className="text-electric-blue">KarthikKK</span>:
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-zinc-300">degree</span> ={" "}
+                    <span className="text-neon-green">"MCA (8.5 CGPA)"</span>
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-zinc-300">focus</span> = [
+                  </div>
+                  <div className="pl-8">
+                    <span className="text-neon-green">"Full Stack (Next.js / FastAPI)"</span>,
+                  </div>
+                  <div className="pl-8">
+                    <span className="text-neon-green">"AWS Cloud &amp; Serverless CDK"</span>,
+                  </div>
+                  <div className="pl-8">
+                    <span className="text-neon-green">"VAPT &amp; OWASP AppSec"</span>,
+                  </div>
+                  <div className="pl-8">
+                    <span className="text-neon-green">"Android (Kotlin / Compose)"</span>
+                  </div>
+                  <div className="pl-4">]</div>
+                  <div className="pt-2 pl-4">
+                    <span className="text-purple">def</span>{" "}
+                    <span className="text-yellow-400">ship_systems</span>(
+                    <span className="text-zinc-300">self</span>):
+                  </div>
+                  <div className="pl-8 text-zinc-500"># 14+ production &amp; research builds</div>
+                  <div className="pl-8">
+                    <span className="text-purple">return</span>{" "}
+                    <span className="text-electric-blue">"secure + scalable"</span>
+                  </div>
+                </>
+              )}
+
+              {activeConsoleTab === "cloud" && (
+                <>
+                  <div className="text-zinc-500"># AWS Virtual Internship • Internship Studio</div>
+                  <div>
+                    <span className="text-electric-blue">infrastructure</span>:
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-zinc-300">network</span>:{" "}
+                    <span className="text-neon-green">"Custom VPC + Restricted SSH IP"</span>
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-zinc-300">compute</span>:{" "}
+                    <span className="text-neon-green">"EC2 Ubuntu / AWS Lambda"</span>
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-zinc-300">storage</span>:{" "}
+                    <span className="text-neon-green">"S3 Log Sync + EBS Backups"</span>
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-zinc-300">alerts</span>:{" "}
+                    <span className="text-neon-green">"CloudWatch + SNS (CPU &gt; 70%)"</span>
+                  </div>
+                  <div className="pt-2">
+                    <span className="text-electric-blue">serverless_stack</span>:
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-zinc-300">services</span>:{" "}
+                    <span className="text-purple">13 AWS Services (CDK IaC)</span>
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-zinc-300">cert</span>:{" "}
+                    <span className="text-neon-green">"Oracle Cloud AI Associate 2025"</span>
+                  </div>
+                </>
+              )}
+
+              {activeConsoleTab === "security" && (
+                <>
+                  <div className="text-zinc-500">#!/bin/bash — Hackveil VAPT Audit Summary</div>
+                  <div>
+                    <span className="text-purple">$</span>{" "}
+                    <span className="text-zinc-200">vapt-audit --target web-apps --std owasp10</span>
+                  </div>
+                  <div className="text-neon-green">[✓] 12+ high-risk vulnerability classes patched</div>
+                  <div className="text-neon-green">[✓] 15+ threat vectors analyzed</div>
+                  <div className="text-neon-green">[✓] 8 network setups hardened</div>
+                  <div className="pt-2">
+                    <span className="text-purple">$</span>{" "}
+                    <span className="text-zinc-200">python nmap_ml_analyzer/infer.py scan.xml</span>
+                  </div>
+                  <div className="text-electric-blue">[ML] IsolationForest + RandomForest active</div>
+                  <div className="text-electric-blue">[OSINT] DorkMaster: 1,000+ query vectors</div>
+                </>
+              )}
+            </div>
+
+            {/* Bottom Telemetry Bar */}
+            <div className="border-t border-zinc-800/80 bg-[#07070b] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[10px] text-zinc-400 select-none">
+              <span className="flex items-center gap-1.5">
+                <Cloud className="w-3.5 h-3.5 text-electric-blue" />
+                AWS Cloud
               </span>
-            </div>
-
-            {/* Code Content */}
-            <div className="p-5 space-y-2.5 overflow-x-auto text-[11px] leading-normal text-zinc-400 select-none">
-              <div>
-                <span className="text-purple">import</span>{" "}
-                <span className="text-zinc-200">developer</span>,{" "}
-                <span className="text-zinc-200">security</span>,{" "}
-                <span className="text-zinc-200">ml</span>
-              </div>
-              
-              <div>
-                <span className="text-purple">class</span>{" "}
-                <span className="text-electric-blue">Karthik</span>:
-              </div>
-              
-              <div className="pl-4">
-                <span className="text-purple">def</span>{" "}
-                <span className="text-yellow-400">__init__</span>(
-                <span className="text-zinc-300">self</span>):
-              </div>
-              
-              <div className="pl-8">
-                <span className="text-zinc-300">self</span>.name ={" "}
-                <span className="text-neon-green">"Karthik K K"</span>
-              </div>
-              
-              <div className="pl-8">
-                <span className="text-zinc-300">self</span>.education ={" "}
-                <span className="text-neon-green">"MCA Student"</span>
-              </div>
-              
-              <div className="pl-8">
-                <span className="text-zinc-300">self</span>.skills = [
-              </div>
-              
-              <div className="pl-12 text-zinc-300">
-                <span className="text-neon-green">"Full Stack Development"</span>,
-              </div>
-              
-              <div className="pl-12 text-zinc-300">
-                <span className="text-neon-green">"VAPT / Ethical Hacking"</span>,
-              </div>
-              
-              <div className="pl-12 text-zinc-300">
-                <span className="text-neon-green">"Machine Learning Models"</span>
-              </div>
-              
-              <div className="pl-8">]</div>
-
-              <div className="pl-4">
-                <span className="text-purple">def</span>{" "}
-                <span className="text-yellow-400">explore</span>(
-                <span className="text-zinc-300">self</span>):
-              </div>
-
-              <div className="pl-8 text-zinc-500">
-                # Continuous development & OSINT checks
-              </div>
-
-              <div className="pl-8">
-                <span className="text-purple">while</span>{" "}
-                <span className="text-zinc-200">True</span>:
-              </div>
-
-              <div className="pl-12">
-                <span className="text-zinc-300">self</span>.learn_new_tech()
-              </div>
-
-              <div className="pl-12">
-                <span className="text-zinc-300">self</span>.audit_security()
-              </div>
-            </div>
-            
-            {/* Terminal bar at bottom */}
-            <div className="border-t border-zinc-900 bg-zinc-900/10 p-3 flex items-center justify-between text-[10px] text-zinc-500 select-none">
-              <span className="flex items-center gap-1.5 text-zinc-400">
+              <span className="flex items-center gap-1.5">
                 <Shield className="w-3.5 h-3.5 text-neon-green" />
-                VAPT Status: SECURE
+                OWASP VAPT
               </span>
-              <span className="flex items-center gap-1.5 text-zinc-400">
+              <span className="flex items-center gap-1.5">
                 <Brain className="w-3.5 h-3.5 text-purple" />
-                ML Loss: 0.014
+                98.7% ML Acc
               </span>
             </div>
           </div>

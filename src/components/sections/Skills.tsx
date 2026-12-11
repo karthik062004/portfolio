@@ -9,9 +9,9 @@ interface SkillCategory {
   id: string;
   name: string;
   icon: React.ComponentType<{ className?: string }>;
-  color: string; // Theme color (neon-green, electric-blue, purple)
+  color: string;
+  accentBar: string;
   borderColor: string;
-  shadowColor: string;
   skills: string[];
 }
 
@@ -24,8 +24,8 @@ export default function Skills() {
       name: "Languages",
       icon: Code,
       color: "text-purple",
+      accentBar: "from-purple/70 to-transparent",
       borderColor: "group-hover:border-purple/40",
-      shadowColor: "rgba(189, 0, 255, 0.15)",
       skills: ["Python", "Java", "C", "C++", "JavaScript", "TypeScript", "PHP", "SQL", "HTML5", "CSS3", "Bash"],
     },
     {
@@ -33,8 +33,8 @@ export default function Skills() {
       name: "Frameworks",
       icon: Globe,
       color: "text-electric-blue",
+      accentBar: "from-electric-blue/70 to-transparent",
       borderColor: "group-hover:border-electric-blue/40",
-      shadowColor: "rgba(0, 229, 255, 0.15)",
       skills: ["React", "Next.js", "Flask", "FastAPI", "Jetpack Compose"],
     },
     {
@@ -42,8 +42,8 @@ export default function Skills() {
       name: "Backend & Databases",
       icon: Database,
       color: "text-neon-green",
+      accentBar: "from-neon-green/70 to-transparent",
       borderColor: "group-hover:border-neon-green/40",
-      shadowColor: "rgba(57, 255, 20, 0.15)",
       skills: ["SQLite", "MySQL", "XAMPP", "Apache POI", "REST APIs", "JWT Auth"],
     },
     {
@@ -51,8 +51,8 @@ export default function Skills() {
       name: "Frontend Styling",
       icon: Terminal,
       color: "text-electric-blue",
+      accentBar: "from-electric-blue/70 to-transparent",
       borderColor: "group-hover:border-electric-blue/40",
-      shadowColor: "rgba(0, 229, 255, 0.15)",
       skills: ["Tailwind CSS", "Bootstrap", "Framer Motion"],
     },
     {
@@ -60,8 +60,8 @@ export default function Skills() {
       name: "Cyber Security",
       icon: ShieldCheck,
       color: "text-purple",
+      accentBar: "from-purple/70 to-transparent",
       borderColor: "group-hover:border-purple/40",
-      shadowColor: "rgba(189, 0, 255, 0.15)",
       skills: [
         "VAPT",
         "Penetration Testing",
@@ -81,8 +81,8 @@ export default function Skills() {
       name: "AI & Machine Learning",
       icon: Brain,
       color: "text-neon-green",
+      accentBar: "from-neon-green/70 to-transparent",
       borderColor: "group-hover:border-neon-green/40",
-      shadowColor: "rgba(57, 255, 20, 0.15)",
       skills: ["Scikit-Learn", "TensorFlow", "PyTorch", "Pandas", "NumPy", "Hugging Face", "Gemini AI", "Prompt Engineering"],
     },
     {
@@ -90,8 +90,8 @@ export default function Skills() {
       name: "Cloud & DevOps",
       icon: GitPullRequest,
       color: "text-electric-blue",
+      accentBar: "from-electric-blue/70 to-transparent",
       borderColor: "group-hover:border-electric-blue/40",
-      shadowColor: "rgba(0, 229, 255, 0.15)",
       skills: ["AWS (VPC, EC2, S3, IAM, CloudWatch, SNS)", "AWS CDK", "Lambda", "DynamoDB", "Docker", "Git", "GitHub"],
     },
   ];
@@ -102,43 +102,57 @@ export default function Skills() {
       : skillCategories.filter((cat) => cat.id === activeCategory);
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden bg-[#050505]">
+    <section id="skills" className="py-24 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
-        
         {/* Heading */}
-        <div className="mb-16 space-y-4">
-          <div className="flex items-center gap-2 font-mono text-xs text-electric-blue">
+        <div className="mb-12 space-y-3">
+          <div className="flex items-center gap-2 font-mono text-xs text-electric-blue tracking-widest uppercase">
             <span>02 //</span>
-            <span>EXPERTISE & TOOLS</span>
+            <span>Expertise &amp; Stack</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-            Technical Skills
-          </h2>
-          <div className="h-[2px] w-20 bg-gradient-to-r from-electric-blue to-purple" />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] text-white">
+              Technical Skills
+            </h2>
+            <p className="text-xs font-mono text-zinc-500">
+              Filter by engineering domain
+            </p>
+          </div>
+          <div className="h-[2px] w-24 bg-gradient-to-r from-electric-blue via-purple to-transparent" />
         </div>
 
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2 mb-12 border-b border-zinc-900 pb-6">
+        {/* Animated Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-2 mb-10 p-1.5 rounded-2xl border border-zinc-800/80 bg-[#08080c] w-fit">
           <button
             onClick={() => setActiveCategory("all")}
-            className={`px-4 py-2 rounded-lg text-xs font-mono transition-all hoverable cursor-pointer ${
-              activeCategory === "all"
-                ? "bg-zinc-900 border border-zinc-800 text-zinc-100"
-                : "text-zinc-500 hover:text-zinc-300"
+            className={`relative px-3.5 py-2 rounded-xl text-xs font-mono transition-colors hoverable cursor-pointer ${
+              activeCategory === "all" ? "text-white font-semibold" : "text-zinc-500 hover:text-zinc-300"
             }`}
           >
+            {activeCategory === "all" && (
+              <motion.span
+                layoutId="skillsFilterPill"
+                transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                className="absolute inset-0 rounded-xl bg-zinc-800 border border-zinc-700/80 -z-10"
+              />
+            )}
             All Skills
           </button>
           {skillCategories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-lg text-xs font-mono transition-all hoverable cursor-pointer ${
-                activeCategory === cat.id
-                  ? "bg-zinc-900 border border-zinc-800 text-zinc-100"
-                  : "text-zinc-500 hover:text-zinc-300"
+              className={`relative px-3.5 py-2 rounded-xl text-xs font-mono transition-colors hoverable cursor-pointer ${
+                activeCategory === cat.id ? "text-white font-semibold" : "text-zinc-500 hover:text-zinc-300"
               }`}
             >
+              {activeCategory === cat.id && (
+                <motion.span
+                  layoutId="skillsFilterPill"
+                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                  className="absolute inset-0 rounded-xl bg-zinc-800 border border-zinc-700/80 -z-10"
+                />
+              )}
               {cat.name}
             </button>
           ))}
@@ -156,34 +170,30 @@ export default function Skills() {
                 <motion.div
                   key={cat.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.25 }}
                   className="group"
                 >
                   <Card3D className="h-full">
                     <div
-                      className={`glass-card p-6 rounded-xl border border-zinc-800/80 h-full flex flex-col justify-between transition-all duration-300 relative ${cat.borderColor}`}
-                      style={{
-                        boxShadow: `0 8px 32px 0 rgba(0, 0, 0, 0.37)`,
-                      }}
+                      className={`glass-card p-6 rounded-2xl border border-zinc-800/80 h-full flex flex-col justify-between transition-all duration-300 relative overflow-hidden ${cat.borderColor}`}
                     >
-                      {/* Glow light effect under hover */}
-                      <div
-                        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-xl"
-                        style={{
-                          background: `radial-gradient(150px circle at 50% 50%, ${cat.shadowColor}, transparent 80%)`,
-                        }}
-                      />
+                      <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${cat.accentBar}`} />
 
                       <div>
                         {/* Title bar */}
-                        <div className="flex items-center gap-3 mb-6 relative z-10">
-                          <div className={`p-2 rounded-lg bg-zinc-900 border border-zinc-850 ${cat.color}`}>
-                            <Icon className="w-4 h-4" />
+                        <div className="flex items-center justify-between mb-5 relative z-10">
+                          <div className="flex items-center gap-3">
+                            <div className={`p-2 rounded-xl bg-zinc-900 border border-zinc-800 ${cat.color}`}>
+                              <Icon className="w-4 h-4" />
+                            </div>
+                            <h3 className="text-sm font-bold text-zinc-100">{cat.name}</h3>
                           </div>
-                          <h3 className="text-sm font-semibold text-zinc-100">{cat.name}</h3>
+                          <span className="text-[10px] font-mono text-zinc-500 px-2 py-0.5 rounded bg-zinc-950 border border-zinc-800/80">
+                            {cat.skills.length}
+                          </span>
                         </div>
 
                         {/* List of skills */}
@@ -191,7 +201,7 @@ export default function Skills() {
                           {cat.skills.map((skill) => (
                             <span
                               key={skill}
-                              className="px-2.5 py-1 rounded bg-zinc-900/60 border border-zinc-850 text-xs text-zinc-300 hover:text-zinc-100 hover:border-zinc-700 transition-all font-mono"
+                              className="px-2.5 py-1 rounded-lg bg-[#0c0c12] border border-zinc-800/90 text-xs text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors font-mono"
                             >
                               {skill}
                             </span>
@@ -199,10 +209,9 @@ export default function Skills() {
                         </div>
                       </div>
 
-                      {/* Small subtle border glow footer */}
-                      <div className="mt-8 pt-4 border-t border-zinc-900 flex items-center justify-between text-[10px] text-zinc-500 font-mono relative z-10">
-                        <span>Category: {cat.id.toUpperCase()}</span>
-                        <span>{cat.skills.length} items</span>
+                      <div className="mt-7 pt-3.5 border-t border-zinc-800/80 flex items-center justify-between text-[10px] text-zinc-500 font-mono relative z-10">
+                        <span>DOMAIN // {cat.id.toUpperCase()}</span>
+                        <span className={cat.color}>VERIFIED</span>
                       </div>
                     </div>
                   </Card3D>

@@ -38,7 +38,7 @@ interface Project {
 }
 
 export default function Projects() {
-  const [activeTab, setActiveTab] = useState<"frontend" | "cybersecurity" | "ml">("frontend");
+  const [activeTab, setActiveTab] = useState<"all" | "frontend" | "cybersecurity" | "ml">("frontend");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const projects: Project[] = [
@@ -667,80 +667,98 @@ export default function Projects() {
     },
   ];
 
-  const filteredProjects = projects.filter(
-    (project) => project.category === activeTab
-  );
+  const filteredProjects =
+    activeTab === "all"
+      ? projects
+      : projects.filter((project) => project.category === activeTab);
+
+  const counts = {
+    all: projects.length,
+    frontend: projects.filter((p) => p.category === "frontend").length,
+    cybersecurity: projects.filter((p) => p.category === "cybersecurity").length,
+    ml: projects.filter((p) => p.category === "ml").length,
+  };
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-[#050505]">
-      {/* Visual neon lines in background */}
-      <div className="absolute top-0 left-1/3 w-[1px] h-full bg-gradient-to-b from-transparent via-zinc-900 to-transparent pointer-events-none" />
-
+    <section id="projects" className="py-24 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
         {/* Section Heading */}
-        <div className="mb-16 space-y-4">
-          <div className="flex items-center gap-2 font-mono text-xs text-purple">
+        <div className="mb-12 space-y-3">
+          <div className="flex items-center gap-2 font-mono text-xs text-purple tracking-widest uppercase">
             <span>03 //</span>
-            <span>PORTFOLIO SHOWCASE</span>
+            <span>Portfolio Showcase</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-            Projects
-          </h2>
-          <div className="h-[2px] w-20 bg-gradient-to-r from-purple to-neon-green" />
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <h2 className="text-3xl md:text-5xl font-bold tracking-[-0.03em] text-white">
+              Projects
+            </h2>
+            <p className="text-xs font-mono text-zinc-500">
+              {projects.length} shipped engineering, cloud, security &amp; AI systems
+            </p>
+          </div>
+          <div className="h-[2px] w-24 bg-gradient-to-r from-purple via-electric-blue to-transparent" />
         </div>
 
-        {/* Categories Navigation Tab */}
-        <div className="flex items-center justify-center border-b border-zinc-900 mb-12">
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 pb-0.5">
+        {/* Animated Category Pill Switcher */}
+        <div className="flex justify-center mb-12">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl border border-zinc-800/80 bg-[#08080c]">
             {[
-              { id: "frontend", label: "1 FULL STACK & CLOUD" },
-              { id: "cybersecurity", label: "2 CYBER SECURITY" },
-              { id: "ml", label: "3 AI & MACHINE LEARNING" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`px-3 sm:px-4 py-2.5 sm:py-3 rounded-t-lg text-[11px] sm:text-xs font-mono tracking-wider transition-all cursor-pointer relative hoverable ${
-                  activeTab === tab.id
-                    ? "text-zinc-100 font-bold"
-                    : "text-zinc-500 hover:text-zinc-300"
-                }`}
-              >
-                {tab.label}
-                {activeTab === tab.id && (
-                  <motion.div
-                    layoutId="activeTabUnderline"
-                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-purple via-electric-blue to-neon-green"
-                  />
-                )}
-              </button>
-            ))}
+              { id: "all", label: "ALL PROJECTS", count: counts.all },
+              { id: "frontend", label: "FULL STACK & CLOUD", count: counts.frontend },
+              { id: "cybersecurity", label: "CYBER SECURITY", count: counts.cybersecurity },
+              { id: "ml", label: "AI & ML", count: counts.ml },
+            ].map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id as "all" | "frontend" | "cybersecurity" | "ml")}
+                  className={`relative px-3.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-mono tracking-wider transition-colors cursor-pointer flex items-center gap-2 hoverable ${
+                    isActive ? "text-white font-semibold" : "text-zinc-500 hover:text-zinc-300"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="projectsFilterPill"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-zinc-800 border border-zinc-700/80 -z-10"
+                    />
+                  )}
+                  <span>{tab.label}</span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded-md text-[10px] ${
+                      isActive ? "bg-zinc-950 text-electric-blue" : "bg-zinc-900 text-zinc-500"
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {/* Projects Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
           {filteredProjects.map((project) => (
             <motion.div
               key={project.id}
               layout
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.35 }}
               className="group"
             >
               <Card3D className="h-full">
-                <div className="glass-card rounded-xl border border-zinc-800/80 bg-zinc-950/40 overflow-hidden flex flex-col justify-between h-full group hover:shadow-2xl hover:shadow-zinc-900/50 transition-all duration-300">
-                  
+                <div className="glass-card rounded-2xl border border-zinc-800/80 overflow-hidden flex flex-col justify-between h-full group transition-all duration-300">
                   {/* Top graphic block */}
-                  <div className="h-48 relative border-b border-zinc-900 overflow-hidden">
+                  <div className="h-48 relative border-b border-zinc-800/80 overflow-hidden">
                     {project.visualMockup}
-                    {/* Animated hover gradient overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none" />
-                    
-                    {/* Featured project badge overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#09090e] via-transparent to-transparent opacity-60 group-hover:opacity-25 transition-opacity duration-300 pointer-events-none" />
+
+                    {/* Project tag badge */}
                     {project.tag && (
-                      <span className="absolute top-3 left-3 bg-[#0a0a0c]/95 border border-zinc-800 text-[10px] text-zinc-300 font-mono px-2 py-0.5 rounded-full flex items-center gap-1 select-none">
+                      <span className="absolute top-3 left-3 bg-[#08080c]/95 border border-zinc-800 text-[10px] text-zinc-200 font-mono px-2.5 py-1 rounded-full flex items-center gap-1.5 select-none">
                         <Sparkles className="w-3 h-3 text-neon-green" />
                         {project.tag}
                       </span>
@@ -748,23 +766,23 @@ export default function Projects() {
                   </div>
 
                   {/* Body Content */}
-                  <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
-                    <div className="space-y-3">
-                      <h3 className="text-lg font-semibold text-zinc-100 group-hover:text-white transition-colors">
+                  <div className="p-6 space-y-5 flex-1 flex flex-col justify-between">
+                    <div className="space-y-2.5">
+                      <h3 className="text-lg font-bold text-zinc-100 group-hover:text-white transition-colors tracking-tight">
                         {project.title}
                       </h3>
-                      <p className="text-xs text-zinc-400 leading-relaxed">
+                      <p className="text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
                         {project.description}
                       </p>
                     </div>
 
-                    <div className="space-y-4 pt-2">
+                    <div className="space-y-4 pt-1">
                       {/* Tech stack badges */}
                       <div className="flex flex-wrap gap-1.5">
                         {project.tech.map((badge) => (
                           <span
                             key={badge}
-                            className="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-850 text-[10px] font-mono text-zinc-400"
+                            className="px-2.5 py-1 rounded-lg bg-[#0c0c12] border border-zinc-800/90 text-[10px] font-mono text-zinc-300"
                           >
                             {badge}
                           </span>
@@ -773,13 +791,13 @@ export default function Projects() {
 
                       {/* Footer Actions */}
                       {(project.github || project.demo || (project.caseStudy && project.category !== "ml")) && (
-                        <div className="flex items-center gap-3 pt-3 border-t border-zinc-900 text-xs">
+                        <div className="flex flex-wrap items-center gap-2.5 pt-3.5 border-t border-zinc-800/80 text-xs">
                           {project.github && (
                             <a
                               href={project.github}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-3 py-1.5 rounded bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-850 border border-zinc-800 flex items-center gap-1.5 hoverable"
+                              className="px-3.5 py-2 rounded-xl bg-zinc-900 text-zinc-200 hover:text-white hover:bg-zinc-800 border border-zinc-800 flex items-center gap-1.5 hoverable font-mono"
                             >
                               <Github className="w-3.5 h-3.5" />
                               <span>Code</span>
@@ -790,7 +808,7 @@ export default function Projects() {
                               href={project.demo}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="px-3 py-1.5 rounded bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-850 border border-zinc-800 flex items-center gap-1.5 hoverable"
+                              className="px-3.5 py-2 rounded-xl bg-zinc-900 text-zinc-200 hover:text-white hover:bg-zinc-800 border border-zinc-800 flex items-center gap-1.5 hoverable font-mono"
                             >
                               <ExternalLink className="w-3.5 h-3.5 text-electric-blue" />
                               <span>Demo</span>
@@ -799,7 +817,7 @@ export default function Projects() {
                           {project.caseStudy && project.category !== "ml" && (
                             <button
                               onClick={() => setSelectedProject(project)}
-                              className="px-3 py-1.5 rounded bg-zinc-100 text-zinc-950 hover:bg-white hover:shadow-lg font-medium flex items-center gap-1.5 cursor-pointer hoverable"
+                              className="px-3.5 py-2 rounded-xl bg-zinc-100 text-zinc-950 hover:bg-white font-semibold flex items-center gap-1.5 cursor-pointer hoverable"
                             >
                               <BookOpen className="w-3.5 h-3.5" />
                               <span>Case Study</span>
@@ -808,7 +826,6 @@ export default function Projects() {
                         </div>
                       )}
                     </div>
-
                   </div>
                 </div>
               </Card3D>
