@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, GraduationCap, ShieldAlert, Trophy, ShieldCheck } from "lucide-react";
+import { Briefcase, GraduationCap, Trophy, ShieldCheck, Cloud } from "lucide-react";
 import Card3D from "../ui/Card3D";
 
 interface TimelineItem {
@@ -23,24 +23,37 @@ export default function Experience() {
       id: "mca",
       type: "education",
       title: "Master of Computer Applications (MCA)",
-      subtitle: "Postgraduate Degree",
-      organization: "Current Studies",
+      subtitle: "Postgraduate Degree • 8.5 CGPA",
+      organization: "SBRR Mahajana First Grade College PG Wing, Mysore",
       date: "2025 - Present",
       description:
-        "Focused on advanced software engineering paradigms, database architectures, machine learning models, and cybersecurity operations. Building high-level web projects and exploring AI solutions.",
-      skills: ["Advanced Java", "Web Technologies", "Machine Learning", "Software Architectures"],
+        "Focused on advanced software engineering paradigms, database architectures, machine learning models, AWS cloud, and cybersecurity operations. Building full-stack projects and exploring AI solutions.",
+      skills: ["Advanced Java", "Web Technologies", "Machine Learning", "AWS Cloud", "Software Architectures"],
       icon: GraduationCap,
       color: "text-purple border-purple/30 bg-purple/10",
+    },
+    {
+      id: "aws-internship",
+      type: "experience",
+      title: "AWS Virtual Internship",
+      subtitle: "Cloud Infrastructure Internship • Remote (Virtual)",
+      organization: "Internship Studio",
+      date: "September 2026 - November 2026",
+      description:
+        "Completed a project-based internship on AWS (VPC, EC2, S3, IAM, CloudWatch/SNS) and applied it to a secure web deployment on Linux.",
+      skills: ["AWS", "VPC", "EC2", "S3", "IAM", "CloudWatch", "SNS", "Linux"],
+      icon: Cloud,
+      color: "text-electric-blue border-electric-blue/30 bg-electric-blue/10",
     },
     {
       id: "internship",
       type: "experience",
       title: "VAPT & Ethical Hacking Intern",
-      subtitle: "Cyber Security Internship",
+      subtitle: "Cyber Security Internship • Remote",
       organization: "Hackveil Security",
       date: "June 2026 - August 2026",
       description:
-        "Actively conducted Vulnerability Assessment & Penetration Testing (VAPT) audits for web applications. Identified critical security loopholes, audited network nodes, and implemented mitigation fixes using OWASP Top 10 standards.",
+        "Actively conducted Vulnerability Assessment & Penetration Testing (VAPT) audits for web applications. Helped fix 12+ categories of high-risk vulnerabilities, reviewed 15+ threat vectors, and audited 8 network setups for compliance with OWASP security standards.",
       skills: ["Ethical Hacking", "Web Security", "Penetration Testing", "Network Security", "OWASP"],
       icon: Briefcase,
       color: "text-neon-green border-neon-green/30 bg-neon-green/10",
@@ -49,8 +62,8 @@ export default function Experience() {
       id: "bca",
       type: "education",
       title: "Bachelor of Computer Applications (BCA)",
-      subtitle: "Undergraduate Degree",
-      organization: "Graduated",
+      subtitle: "Undergraduate Degree • 8.47 CGPA",
+      organization: "St. Anne's Degree College, Virajpet, Kodagu",
       date: "2022 - 2025",
       description:
         "Gained a strong foundation in computer science, software development, data structures, and database management. Developed custom desktop applications and web portals.",

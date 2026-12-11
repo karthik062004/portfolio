@@ -12,6 +12,8 @@ import {
   X,
   Play,
   Cpu,
+  Cloud,
+  Server,
 } from "lucide-react";
 import { GithubIcon as Github } from "@/components/ui/BrandIcons";
 import Card3D from "../ui/Card3D";
@@ -28,7 +30,7 @@ interface Project {
   demo?: string;
   featured?: boolean;
   visualMockup: React.ReactNode;
-  caseStudy: {
+  caseStudy?: {
     problem: string;
     solution: string;
     architecture: string[];
@@ -280,6 +282,138 @@ export default function Projects() {
         ],
       },
     },
+    {
+      id: "aws-cloud-infra",
+      title: "AWS Cloud Infrastructure & Web Deployment",
+      category: "frontend",
+      tag: "AWS Cloud",
+      description:
+        "Built a custom AWS VPC hosting an Apache web server on Ubuntu with SSH restricted to a trusted IP, IAM role log syncing to S3, automated EBS backups, CloudWatch/SNS alerts at 70% CPU, and a Bash log-parsing script (awk/grep) tracking 300+ requests, 404/500 errors, and unique visitors.",
+      tech: ["AWS VPC", "EC2", "S3", "IAM", "CloudWatch", "SNS", "Linux", "Bash"],
+      features: [],
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#070709] p-3 flex flex-col justify-between font-mono text-[8px] text-zinc-400 overflow-hidden">
+          <div className="flex justify-between items-center border-b border-zinc-800 pb-1.5">
+            <span className="text-electric-blue font-bold flex items-center gap-1.5">
+              <Cloud className="w-3.5 h-3.5" /> AWS VPC Monitor
+            </span>
+            <span className="text-[7px] text-neon-green">EC2: RUNNING</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 my-auto">
+            <div className="p-2 border border-zinc-800 bg-zinc-950 rounded">
+              <div className="text-[7px] text-zinc-500">CLOUDWATCH ALARM</div>
+              <div className="text-zinc-200 font-bold">CPU &gt; 70% → SNS</div>
+            </div>
+            <div className="p-2 border border-zinc-800 bg-zinc-950 rounded">
+              <div className="text-[7px] text-zinc-500">BASH LOG PARSER</div>
+              <div className="text-electric-blue font-bold">300+ Requests</div>
+            </div>
+          </div>
+          <div className="text-[6px] text-zinc-600 flex justify-between">
+            <span>IAM Role → S3 Log Sync</span>
+            <span>EBS Snapshots Active</span>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "serverless-ecommerce",
+      title: "Serverless Event-Driven E-Commerce Backend",
+      category: "frontend",
+      tag: "13 AWS Services",
+      description:
+        "Production-ready serverless event-driven e-commerce backend architected with 13 AWS services using AWS CDK (IaC). Features Cognito auth, API Gateway REST endpoints, Lambda compute, DynamoDB storage, SQS/EventBridge order queues, S3 thumbnail generation, SES/SNS notifications, and CloudWatch/X-Ray tracing.",
+      tech: ["AWS CDK", "API Gateway", "Lambda", "DynamoDB", "Cognito", "S3", "SQS", "EventBridge"],
+      features: [],
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#070709] p-3 flex flex-col justify-between font-mono text-[8px] text-zinc-400 overflow-hidden">
+          <div className="flex justify-between items-center border-b border-zinc-800 pb-1.5">
+            <span className="text-purple font-bold flex items-center gap-1.5">
+              <Server className="w-3.5 h-3.5" /> Serverless CDK Stack
+            </span>
+            <span className="text-[7px] text-electric-blue">FREE TIER</span>
+          </div>
+          <div className="space-y-1.5 my-auto">
+            <div className="p-1.5 border border-zinc-800 bg-zinc-950 rounded flex justify-between">
+              <span>APIGW + Cognito</span>
+              <span className="text-neon-green">AUTH OK</span>
+            </div>
+            <div className="p-1.5 border border-zinc-800 bg-zinc-950 rounded flex justify-between">
+              <span>SQS → Lambda → SES</span>
+              <span className="text-purple">EVENT BUS</span>
+            </div>
+          </div>
+          <div className="text-[6px] text-zinc-600 flex justify-between">
+            <span>DynamoDB + S3 Thumbnails</span>
+            <span>X-Ray Tracing</span>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "cloud-file-converter",
+      title: "Cloud File Converter",
+      category: "frontend",
+      tag: "AWS S3 + Flask",
+      description:
+        "Containerized Flask cloud conversion service integrated with AWS S3 via Boto3. Accepts text file uploads, generates formatted PDF documents with ReportLab, stores both source and converted files in S3 buckets, and serves direct file downloads.",
+      tech: ["Python", "Flask", "AWS S3", "Boto3", "ReportLab", "Docker"],
+      features: [],
+      github: "https://github.com/karthik062004/cloud-file-converter",
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#070709] p-3 flex flex-col justify-between font-mono text-[8px] text-zinc-400 overflow-hidden">
+          <div className="flex justify-between items-center border-b border-zinc-800 pb-1.5">
+            <span className="text-electric-blue font-bold">S3 File Converter</span>
+            <span className="text-[7px] text-neon-green">BOTO3 READY</span>
+          </div>
+          <div className="p-2 border border-zinc-800 bg-zinc-950 rounded my-auto space-y-1">
+            <div className="flex justify-between text-[7px]">
+              <span>notes.txt → notes.pdf</span>
+              <span className="text-electric-blue">ReportLab</span>
+            </div>
+            <div className="w-full bg-zinc-800 h-1 rounded-full overflow-hidden">
+              <div className="bg-electric-blue h-full w-full" />
+            </div>
+          </div>
+          <div className="text-[6px] text-zinc-600 flex justify-between">
+            <span>POST /upload • GET /download</span>
+            <span>Dockerized</span>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "homestay-booking",
+      title: "Elixir Luxury Resort & Homestay Booking",
+      category: "frontend",
+      tag: "Full Stack App",
+      description:
+        "Full-stack luxury resort and homestay booking platform featuring a Next.js App Router guest portal with interactive availability calendars, a FastAPI REST backend with SQLAlchemy ORM, and JWT role-based authentication for guest bookings and administrative controls.",
+      tech: ["Next.js", "React", "FastAPI", "SQLAlchemy", "SQLite", "PostgreSQL", "JWT"],
+      features: [],
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#070709] p-3 flex flex-col justify-between font-mono text-[8px] text-zinc-400 overflow-hidden">
+          <div className="flex justify-between items-center border-b border-zinc-800 pb-1.5">
+            <span className="text-zinc-200 font-bold">Elixir Resort Portal</span>
+            <span className="text-[7px] text-purple">JWT RBAC</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 my-auto">
+            <div className="p-2 border border-zinc-800 bg-zinc-950 rounded">
+              <div className="text-zinc-200 font-bold">Villa Suite</div>
+              <div className="text-[7px] text-neon-green">Available</div>
+            </div>
+            <div className="p-2 border border-zinc-800 bg-zinc-950 rounded">
+              <div className="text-zinc-200 font-bold">Admin Console</div>
+              <div className="text-[7px] text-electric-blue">FastAPI ORM</div>
+            </div>
+          </div>
+          <div className="text-[6px] text-zinc-600 flex justify-between">
+            <span>Next.js App Router</span>
+            <span>Booking Engine</span>
+          </div>
+        </div>
+      ),
+    },
 
     // --- CYBER SECURITY ---
     {
@@ -345,6 +479,40 @@ export default function Projects() {
         ],
       },
     },
+    {
+      id: "nmap-ml-analyzer",
+      title: "Nmap ML Security Analyzer",
+      category: "cybersecurity",
+      tag: "Defensive ML",
+      description:
+        "Defensive machine learning security tool that parses chronological Nmap XML network scans using an IsolationForest anomaly detector and RandomForest risk classifier blended with CVSS/NSE scoring to detect host behavioral drift, high-risk ports, and obfuscated banners in HTML, JSON, and CSV reports.",
+      tech: ["Python", "Scikit-Learn", "IsolationForest", "RandomForest", "Nmap XML", "CVSS"],
+      features: [],
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#050505] p-3 flex flex-col justify-between font-mono text-[8px] text-[#00ff66] overflow-hidden border border-[#00ff66]/20">
+          <div className="flex justify-between items-center border-b border-[#00ff66]/20 pb-1.5">
+            <span className="font-bold flex items-center gap-1">
+              <Shield className="w-3.5 h-3.5" /> Nmap ML Analyzer
+            </span>
+            <span className="text-[7px] text-yellow-400">ANOMALY: 0.87</span>
+          </div>
+          <div className="space-y-1.5 my-auto">
+            <div className="p-1.5 border border-[#00ff66]/20 bg-[#020d04] rounded flex justify-between">
+              <span>Port 445 / 3389 Drift</span>
+              <span className="text-red-400 font-bold">CRITICAL</span>
+            </div>
+            <div className="p-1.5 border border-[#00ff66]/10 bg-black/60 rounded flex justify-between">
+              <span>Hybrid CVSS + RF Score</span>
+              <span className="text-[#00ff66]">86 / 100</span>
+            </div>
+          </div>
+          <div className="text-[6px] text-[#00ff66]/50 flex justify-between">
+            <span>IsolationForest + RandomForest</span>
+            <span>HTML / JSON / CSV</span>
+          </div>
+        </div>
+      ),
+    },
 
     // --- MACHINE LEARNING ---
     {
@@ -399,6 +567,104 @@ export default function Projects() {
         ],
       },
     },
+    {
+      id: "shanks-assistant",
+      title: "Shanks — Modular Personal AI Assistant",
+      category: "ml",
+      tag: "Voice + Agentic AI",
+      description:
+        "Modular personal AI assistant combining speech-to-text, text-to-speech, local wake-word detection, short/long-term SQLite cognitive memory, filesystem sandboxing, and a three-tier safety authorization model supporting Gemini, OpenAI, and local Ollama LLMs behind a real-time WebSocket dashboard.",
+      tech: ["Python", "FastAPI", "Gemini AI", "Ollama", "SQLite", "STT / TTS", "WebSockets"],
+      features: [],
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#050505] p-3 flex flex-col justify-between font-mono text-[8px] text-[#818cf8] overflow-hidden border border-[#818cf8]/20">
+          <div className="flex justify-between items-center border-b border-zinc-800 pb-1.5">
+            <span className="font-bold flex items-center gap-1">
+              <Brain className="w-3.5 h-3.5" /> Shanks Core
+            </span>
+            <span className="text-[7px] text-neon-green">3-TIER AUTH</span>
+          </div>
+          <div className="space-y-1.5 my-auto">
+            <div className="p-1.5 border border-zinc-800 bg-zinc-950 rounded flex justify-between">
+              <span>Cognitive Memory</span>
+              <span className="text-electric-blue">SQLite Synced</span>
+            </div>
+            <div className="p-1.5 border border-zinc-800 bg-zinc-950 rounded flex justify-between">
+              <span>Sandbox Execution</span>
+              <span className="text-purple">ISOLATED</span>
+            </div>
+          </div>
+          <div className="text-[6px] text-zinc-500 flex justify-between">
+            <span>STT / TTS + Wake Word</span>
+            <span>FastAPI WS</span>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "luffy-jarvis",
+      title: "Luffy — Jarvis-Style AI System Assistant",
+      category: "ml",
+      tag: "AI System Control",
+      description:
+        "Jarvis-inspired desktop AI assistant pairing a React and Vite interface with a Node.js/Express backend, Google Gemini AI reasoning, and real-time hardware telemetry tracking live CPU load, RAM allocation, disk storage, battery status, and network interfaces.",
+      tech: ["React", "Vite", "Node.js", "Express", "Gemini AI", "System Telemetry"],
+      features: [],
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#050505] p-3 flex flex-col justify-between font-mono text-[8px] text-electric-blue overflow-hidden border border-electric-blue/20">
+          <div className="flex justify-between items-center border-b border-zinc-800 pb-1.5">
+            <span className="font-bold">Luffy AI HUD</span>
+            <span className="text-[7px] text-neon-green">GEMINI CONNECTED</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 my-auto">
+            <div className="p-1.5 border border-zinc-800 bg-zinc-950 rounded">
+              <div className="text-[7px] text-zinc-500">CPU / RAM</div>
+              <div className="text-zinc-200 font-bold">Live Telemetry</div>
+            </div>
+            <div className="p-1.5 border border-zinc-800 bg-zinc-950 rounded">
+              <div className="text-[7px] text-zinc-500">NETWORK</div>
+              <div className="text-electric-blue font-bold">Active Nodes</div>
+            </div>
+          </div>
+          <div className="text-[6px] text-zinc-500 flex justify-between">
+            <span>React + Express API</span>
+            <span>Port 3001</span>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "satellite-land-classification",
+      title: "Satellite Land Classification (Kodagu)",
+      category: "ml",
+      tag: "Computer Vision",
+      description:
+        "Hybrid satellite imagery land-cover classification and change-detection platform for Kodagu combining a 2062-D deep and spectral feature Random Forest pipeline with a PyTorch EuroSAT CNN, Grad-CAM visual explainability heatmaps, Flask API, and React dashboard.",
+      tech: ["Python", "PyTorch", "Scikit-Learn", "Random Forest", "Grad-CAM", "Flask", "React"],
+      features: [],
+      visualMockup: (
+        <div className="absolute inset-0 bg-[#050505] p-3 flex flex-col justify-between font-mono text-[8px] text-neon-green overflow-hidden border border-neon-green/20">
+          <div className="flex justify-between items-center border-b border-zinc-800 pb-1.5">
+            <span className="font-bold">Kodagu GeoAI</span>
+            <span className="text-[7px] text-electric-blue">2062-D HYBRID</span>
+          </div>
+          <div className="space-y-1.5 my-auto">
+            <div className="p-1.5 border border-zinc-800 bg-zinc-950 rounded flex justify-between">
+              <span>Dense Forest / Plantation</span>
+              <span className="text-neon-green">GRAD-CAM</span>
+            </div>
+            <div className="p-1.5 border border-zinc-800 bg-zinc-950 rounded flex justify-between">
+              <span>Temporal Change Map</span>
+              <span className="text-purple">Sentinel-2</span>
+            </div>
+          </div>
+          <div className="text-[6px] text-zinc-500 flex justify-between">
+            <span>PyTorch + Random Forest</span>
+            <span>5 Land Classes</span>
+          </div>
+        </div>
+      ),
+    },
   ];
 
   const filteredProjects = projects.filter(
@@ -427,9 +693,9 @@ export default function Projects() {
         <div className="flex items-center justify-center border-b border-zinc-900 mb-12">
           <div className="flex items-center gap-1 sm:gap-4 pb-0.5">
             {[
-              { id: "frontend", label: "1 FRONTEND" },
+              { id: "frontend", label: "1 FULL STACK & CLOUD" },
               { id: "cybersecurity", label: "2 CYBER SECURITY" },
-              { id: "ml", label: "3 MACHINE LEARNING" },
+              { id: "ml", label: "3 AI & MACHINE LEARNING" },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -506,39 +772,41 @@ export default function Projects() {
                       </div>
 
                       {/* Footer Actions */}
-                      <div className="flex items-center gap-3 pt-3 border-t border-zinc-900 text-xs">
-                        {project.github && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-3 py-1.5 rounded bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-850 border border-zinc-800 flex items-center gap-1.5 hoverable"
-                          >
-                            <Github className="w-3.5 h-3.5" />
-                            <span>Code</span>
-                          </a>
-                        )}
-                        {project.demo && (
-                          <a
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-3 py-1.5 rounded bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-850 border border-zinc-800 flex items-center gap-1.5 hoverable"
-                          >
-                            <ExternalLink className="w-3.5 h-3.5 text-electric-blue" />
-                            <span>Demo</span>
-                          </a>
-                        )}
-                        {project.category !== "ml" && (
-                          <button
-                            onClick={() => setSelectedProject(project)}
-                            className="px-3 py-1.5 rounded bg-zinc-100 text-zinc-950 hover:bg-white hover:shadow-lg font-medium flex items-center gap-1.5 cursor-pointer hoverable"
-                          >
-                            <BookOpen className="w-3.5 h-3.5" />
-                            <span>Case Study</span>
-                          </button>
-                        )}
-                      </div>
+                      {(project.github || project.demo || (project.caseStudy && project.category !== "ml")) && (
+                        <div className="flex items-center gap-3 pt-3 border-t border-zinc-900 text-xs">
+                          {project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-3 py-1.5 rounded bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-850 border border-zinc-800 flex items-center gap-1.5 hoverable"
+                            >
+                              <Github className="w-3.5 h-3.5" />
+                              <span>Code</span>
+                            </a>
+                          )}
+                          {project.demo && (
+                            <a
+                              href={project.demo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-3 py-1.5 rounded bg-zinc-900 text-zinc-300 hover:text-white hover:bg-zinc-850 border border-zinc-800 flex items-center gap-1.5 hoverable"
+                            >
+                              <ExternalLink className="w-3.5 h-3.5 text-electric-blue" />
+                              <span>Demo</span>
+                            </a>
+                          )}
+                          {project.caseStudy && project.category !== "ml" && (
+                            <button
+                              onClick={() => setSelectedProject(project)}
+                              className="px-3 py-1.5 rounded bg-zinc-100 text-zinc-950 hover:bg-white hover:shadow-lg font-medium flex items-center gap-1.5 cursor-pointer hoverable"
+                            >
+                              <BookOpen className="w-3.5 h-3.5" />
+                              <span>Case Study</span>
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                   </div>
@@ -551,7 +819,7 @@ export default function Projects() {
 
       {/* Case Study Modal Dialog */}
       <AnimatePresence>
-        {selectedProject && (
+        {selectedProject && selectedProject.caseStudy && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             {/* Backdrop Blur */}
             <motion.div

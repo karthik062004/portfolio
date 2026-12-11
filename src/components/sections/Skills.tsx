@@ -26,7 +26,7 @@ export default function Skills() {
       color: "text-purple",
       borderColor: "group-hover:border-purple/40",
       shadowColor: "rgba(189, 0, 255, 0.15)",
-      skills: ["Python", "Java", "C", "C++", "JavaScript", "TypeScript", "HTML", "CSS"],
+      skills: ["Python", "Java", "C", "C++", "JavaScript", "TypeScript", "PHP", "SQL", "HTML5", "CSS3", "Bash"],
     },
     {
       id: "frameworks",
@@ -35,16 +35,16 @@ export default function Skills() {
       color: "text-electric-blue",
       borderColor: "group-hover:border-electric-blue/40",
       shadowColor: "rgba(0, 229, 255, 0.15)",
-      skills: ["React", "Next.js", "Flask", "FastAPI"],
+      skills: ["React", "Next.js", "Flask", "FastAPI", "Jetpack Compose"],
     },
     {
       id: "backend",
-      name: "Backend",
+      name: "Backend & Databases",
       icon: Database,
       color: "text-neon-green",
       borderColor: "group-hover:border-neon-green/40",
       shadowColor: "rgba(57, 255, 20, 0.15)",
-      skills: ["SQLite", "MySQL", "REST APIs", "Authentication"],
+      skills: ["SQLite", "MySQL", "XAMPP", "Apache POI", "REST APIs", "JWT Auth"],
     },
     {
       id: "frontend",
@@ -64,6 +64,8 @@ export default function Skills() {
       shadowColor: "rgba(189, 0, 255, 0.15)",
       skills: [
         "VAPT",
+        "Penetration Testing",
+        "Vulnerability Assessment",
         "Google Dorking",
         "OSINT",
         "Networking",
@@ -76,21 +78,21 @@ export default function Skills() {
     },
     {
       id: "ml",
-      name: "Machine Learning",
+      name: "AI & Machine Learning",
       icon: Brain,
       color: "text-neon-green",
       borderColor: "group-hover:border-neon-green/40",
       shadowColor: "rgba(57, 255, 20, 0.15)",
-      skills: ["Python", "Scikit Learn", "TensorFlow", "Pandas", "NumPy"],
+      skills: ["Scikit-Learn", "TensorFlow", "PyTorch", "Pandas", "NumPy", "Hugging Face", "Gemini AI", "Prompt Engineering"],
     },
     {
       id: "tools",
-      name: "Git & DevOps",
+      name: "Cloud & DevOps",
       icon: GitPullRequest,
       color: "text-electric-blue",
       borderColor: "group-hover:border-electric-blue/40",
       shadowColor: "rgba(0, 229, 255, 0.15)",
-      skills: ["Git", "GitHub", "Docker"],
+      skills: ["AWS (VPC, EC2, S3, IAM, CloudWatch, SNS)", "AWS CDK", "Lambda", "DynamoDB", "Docker", "Git", "GitHub"],
     },
   ];
 

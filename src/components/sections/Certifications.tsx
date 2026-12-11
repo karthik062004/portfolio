@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, ShieldAlert, Cpu, Braces, Sparkles } from "lucide-react";
+import { Award, Cloud, Cpu, Braces, Sparkles, Briefcase } from "lucide-react";
 import Card3D from "../ui/Card3D";
 
 interface Certification {
@@ -16,36 +16,52 @@ interface Certification {
 export default function Certifications() {
   const certifications: Certification[] = [
     {
-      title: "Oracle Cloud Infrastructure AI Foundations Associate",
+      title: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
       issuer: "Oracle",
-      date: "2024",
-      icon: Cpu,
+      date: "2025",
+      icon: Cloud,
       color: "text-purple border-purple/30 bg-purple/10",
       shadow: "rgba(189, 0, 255, 0.15)",
     },
     {
-      title: "React with AI Integration Specialist",
-      issuer: "Advanced Engineering Courses",
-      date: "2024",
-      icon: Sparkles,
-      color: "text-neon-green border-neon-green/30 bg-neon-green/10",
-      shadow: "rgba(57, 255, 20, 0.15)",
-    },
-    {
-      title: "Cryptography and Network Security",
-      issuer: "Security Alliance",
-      date: "2023",
-      icon: ShieldAlert,
+      title: "Artificial Intelligence Fundamentals",
+      issuer: "IBM",
+      date: "Certified",
+      icon: Cpu,
       color: "text-electric-blue border-electric-blue/30 bg-electric-blue/10",
       shadow: "rgba(0, 229, 255, 0.15)",
     },
     {
-      title: "Software Engineering Core Fundamentals",
-      issuer: "Engineering Standards",
-      date: "2023",
+      title: "Career Management Essentials",
+      issuer: "IBM",
+      date: "Certified",
+      icon: Briefcase,
+      color: "text-neon-green border-neon-green/30 bg-neon-green/10",
+      shadow: "rgba(57, 255, 20, 0.15)",
+    },
+    {
+      title: "Hands-On React Applications with React Hooks",
+      issuer: "Infosys Springboard",
+      date: "Certified",
+      icon: Sparkles,
+      color: "text-electric-blue border-electric-blue/30 bg-electric-blue/10",
+      shadow: "rgba(0, 229, 255, 0.15)",
+    },
+    {
+      title: "Software Engineering",
+      issuer: "Infosys Springboard",
+      date: "Certified",
       icon: Braces,
       color: "text-purple border-purple/30 bg-purple/10",
       shadow: "rgba(189, 0, 255, 0.15)",
+    },
+    {
+      title: "React with AI Training",
+      issuer: "Internshala",
+      date: "Certified",
+      icon: Sparkles,
+      color: "text-neon-green border-neon-green/30 bg-neon-green/10",
+      shadow: "rgba(57, 255, 20, 0.15)",
     },
   ];
 
@@ -69,7 +85,7 @@ export default function Certifications() {
         </div>
 
         {/* Badges Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {certifications.map((cert, idx) => {
             const Icon = cert.icon;
             return (
