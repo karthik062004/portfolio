@@ -36,9 +36,9 @@ export default function Experience() {
       id: "aws-internship",
       type: "experience",
       title: "AWS Virtual Internship",
-      subtitle: "Cloud Infrastructure Internship • Remote (Virtual)",
+      subtitle: "AWS, VPC, EC2, S3, IAM, CloudWatch • Remote (Virtual)",
       organization: "Internship Studio",
-      date: "September 2026 - November 2026",
+      date: "09/2026 – 11/2026",
       description:
         "Completed a project-based internship on AWS (VPC, EC2, S3, IAM, CloudWatch/SNS) and applied it to a secure web deployment on Linux.",
       skills: ["AWS", "VPC", "EC2", "S3", "IAM", "CloudWatch", "SNS", "Linux"],
@@ -127,7 +127,7 @@ export default function Experience() {
                 key={item.id}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 className="relative"
               >

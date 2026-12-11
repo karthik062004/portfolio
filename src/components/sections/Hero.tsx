@@ -82,7 +82,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-5xl md:text-7xl font-bold tracking-tight text-white"
+              className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white"
             >
               Karthik K K
             </motion.h1>
@@ -176,11 +176,8 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.3 }}
           className="lg:col-span-5 relative"
         >
-          {/* Card background shadow */}
-          <div className="absolute inset-0 bg-gradient-to-r from-neon-green/10 via-electric-blue/15 to-purple/10 blur-3xl opacity-60 rounded-xl" />
-
           {/* Code Editor Window */}
-          <div className="relative glass-card rounded-xl border border-zinc-800 bg-zinc-950/80 shadow-2xl overflow-hidden font-mono text-xs">
+          <div className="relative glass-card rounded-xl border border-zinc-800 bg-zinc-950/90 shadow-2xl overflow-hidden font-mono text-xs">
             {/* Header / Window buttons */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-900 bg-zinc-900/30">
               <div className="flex items-center gap-2">

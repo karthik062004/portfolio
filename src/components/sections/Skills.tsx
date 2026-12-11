@@ -103,9 +103,6 @@ export default function Skills() {
 
   return (
     <section id="skills" className="py-24 relative overflow-hidden bg-[#050505]">
-      {/* Decorative gradient blur background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-r from-purple/5 via-electric-blue/5 to-neon-green/5 blur-[120px] rounded-full pointer-events-none" />
-
       <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
         
         {/* Heading */}

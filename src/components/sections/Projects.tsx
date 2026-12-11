@@ -691,7 +691,7 @@ export default function Projects() {
 
         {/* Categories Navigation Tab */}
         <div className="flex items-center justify-center border-b border-zinc-900 mb-12">
-          <div className="flex items-center gap-1 sm:gap-4 pb-0.5">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 pb-0.5">
             {[
               { id: "frontend", label: "1 FULL STACK & CLOUD" },
               { id: "cybersecurity", label: "2 CYBER SECURITY" },
@@ -700,7 +700,7 @@ export default function Projects() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`px-4 py-3 rounded-t-lg text-xs font-mono tracking-wider transition-all cursor-pointer relative hoverable ${
+                className={`px-3 sm:px-4 py-2.5 sm:py-3 rounded-t-lg text-[11px] sm:text-xs font-mono tracking-wider transition-all cursor-pointer relative hoverable ${
                   activeTab === tab.id
                     ? "text-zinc-100 font-bold"
                     : "text-zinc-500 hover:text-zinc-300"
@@ -740,7 +740,7 @@ export default function Projects() {
                     
                     {/* Featured project badge overlay */}
                     {project.tag && (
-                      <span className="absolute top-3 left-3 bg-[#0a0a0c]/80 border border-zinc-800 backdrop-blur text-[10px] text-zinc-300 font-mono px-2 py-0.5 rounded-full flex items-center gap-1 select-none">
+                      <span className="absolute top-3 left-3 bg-[#0a0a0c]/95 border border-zinc-800 text-[10px] text-zinc-300 font-mono px-2 py-0.5 rounded-full flex items-center gap-1 select-none">
                         <Sparkles className="w-3 h-3 text-neon-green" />
                         {project.tag}
                       </span>
@@ -821,12 +821,12 @@ export default function Projects() {
       <AnimatePresence>
         {selectedProject && selectedProject.caseStudy && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop Blur */}
+            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/70 backdrop-blur-md"
+              className="fixed inset-0 bg-black/80"
               onClick={() => setSelectedProject(null)}
             />
 

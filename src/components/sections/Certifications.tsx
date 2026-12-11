@@ -67,9 +67,6 @@ export default function Certifications() {
 
   return (
     <section id="certifications" className="py-24 relative overflow-hidden bg-[#050505]">
-      {/* Decorative background visual blob */}
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-gradient-to-l from-purple/5 to-transparent blur-[100px] rounded-full pointer-events-none" />
-
       <div className="max-w-6xl mx-auto px-4 md:px-8 relative z-10">
         
         {/* Section Heading */}
@@ -93,7 +90,7 @@ export default function Certifications() {
                 key={cert.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.4, delay: idx * 0.1 }}
                 className="group"
               >
@@ -123,7 +120,7 @@ export default function Certifications() {
                       </div>
                       
                       <div className="space-y-1">
-                        <h3 className="text-sm font-bold text-zinc-200 group-hover:text-white transition-colors line-clamp-2 px-1">
+                        <h3 className="text-sm font-bold text-zinc-200 group-hover:text-white transition-colors px-1">
                           {cert.title}
                         </h3>
                         <p className="text-[10px] text-zinc-500 font-medium font-mono uppercase tracking-wide">

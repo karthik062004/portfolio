@@ -46,7 +46,7 @@ export default function About() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: "some" }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
           {/* Box 1: Developer Photo (1 column) */}
@@ -54,12 +54,12 @@ export default function About() {
             <Card3D className="h-full">
               <div 
                 onClick={() => setIsGrayscale(!isGrayscale)}
-                className="glass-card rounded-xl border border-zinc-800 h-full min-h-[360px] overflow-hidden relative group cursor-pointer flex flex-col"
+                className="glass-card rounded-xl border border-zinc-800 h-full min-h-[340px] md:min-h-[360px] overflow-hidden relative group cursor-pointer flex flex-col"
               >
                 <img
                   src="/profile.jpg"
                   alt="Karthik K K"
-                  className={`w-full h-full object-cover transition-all duration-700 ease-out flex-1 ${
+                  className={`w-full h-full object-cover object-top transition-all duration-700 ease-out flex-1 ${
                     isGrayscale 
                       ? "grayscale contrast-125 brightness-90 md:group-hover:grayscale-0 md:group-hover:contrast-100" 
                       : "grayscale-0 contrast-100"
