@@ -47,25 +47,21 @@ export default function Contact() {
       const data = await res.json();
 
       if (res.ok && data.useClientRelay) {
-        // Fallback to FormSubmit client-side relay directly to Karthik's Gmail
-        const relayRes = await fetch("https://formsubmit.co/ajax/karthikgowda8025@gmail.com", {
+        const formBody = new FormData();
+        formBody.append("access_key", "7ca0a32b-57ce-4db0-8850-af7283aa12b7");
+        formBody.append("name", payload.name);
+        formBody.append("email", payload.email);
+        formBody.append("message", payload.message);
+        formBody.append("subject", `Portfolio Contact from ${payload.name}`);
+        formBody.append("from_name", "Karthik K K Portfolio");
+
+        const relayRes = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: payload.name,
-            email: payload.email,
-            message: payload.message,
-            _subject: `Portfolio Contact from ${payload.name}`,
-            _replyto: payload.email,
-            _template: "table",
-          }),
+          body: formBody,
         });
 
         const relayData = await relayRes.json().catch(() => ({}));
-        if (relayRes.ok && (relayData.success === "true" || relayData.success === true)) {
+        if (relayRes.ok && relayData.success) {
           setStatus({ success: "Your message has been sent directly to Karthik!" });
           setFormData({ name: "", email: "", message: "" });
           confetti({
@@ -76,7 +72,9 @@ export default function Contact() {
           });
         } else {
           setStatus({
-            error: "Could not reach mail relay. Click below to send directly via your email app.",
+            error:
+              relayData?.message ||
+              "Could not reach mail relay. Click below to send directly via your email app.",
           });
         }
         return;
