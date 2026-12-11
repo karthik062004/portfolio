@@ -56,7 +56,7 @@ export default function Hero() {
   const stats = [
     { label: "Projects Built", value: "14+", accent: "text-electric-blue" },
     { label: "Internships", value: "02", accent: "text-neon-green" },
-    { label: "Certifications", value: "06", accent: "text-purple" },
+    { label: "Certifications", value: "20+", accent: "text-purple" },
     { label: "MCA CGPA", value: "8.5", accent: "text-zinc-100" },
   ];
 

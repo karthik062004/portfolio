@@ -79,7 +79,7 @@ export default function Certifications() {
               Certifications
             </h2>
             <p className="text-xs font-mono text-zinc-500">
-              Oracle, IBM, Infosys Springboard &amp; Internshala credentials
+              20+ credentials earned — highlighting Oracle, IBM, Infosys Springboard &amp; Internshala
             </p>
           </div>
           <div className="h-[2px] w-24 bg-gradient-to-r from-purple via-electric-blue to-transparent" />

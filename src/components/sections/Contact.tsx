@@ -31,15 +31,58 @@ export default function Contact() {
     setLoading(true);
     setStatus(null);
 
+    const payload = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      message: formData.message.trim(),
+    };
+
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json();
-      if (res.ok) {
+
+      if (res.ok && data.useClientRelay) {
+        // Fallback to FormSubmit client-side relay directly to Karthik's Gmail
+        const relayRes = await fetch("https://formsubmit.co/ajax/karthikgowda8025@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: payload.name,
+            email: payload.email,
+            message: payload.message,
+            _subject: `Portfolio Contact from ${payload.name}`,
+            _replyto: payload.email,
+            _template: "table",
+          }),
+        });
+
+        const relayData = await relayRes.json().catch(() => ({}));
+        if (relayRes.ok && (relayData.success === "true" || relayData.success === true)) {
+          setStatus({ success: "Your message has been sent directly to Karthik!" });
+          setFormData({ name: "", email: "", message: "" });
+          confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ["#39ff14", "#00e5ff", "#bd00ff"],
+          });
+        } else {
+          setStatus({
+            error: "Could not reach mail relay. Click below to send directly via your email app.",
+          });
+        }
+        return;
+      }
+
+      if (res.ok && data.success) {
         setStatus({ success: data.success });
         setFormData({ name: "", email: "", message: "" });
 
@@ -50,10 +93,10 @@ export default function Contact() {
           colors: ["#39ff14", "#00e5ff", "#bd00ff"],
         });
       } else {
-        setStatus({ error: data.error });
+        setStatus({ error: data.error || "Failed to send message." });
       }
     } catch {
-      setStatus({ error: "Network error. Please try again." });
+      setStatus({ error: "Network error. Please use your email app or try again." });
     } finally {
       setLoading(false);
     }
@@ -243,10 +286,22 @@ export default function Contact() {
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
-                        className="p-4 rounded-xl bg-red-950/30 border border-red-800 text-red-300 text-xs flex items-center gap-2"
+                        className="p-4 rounded-xl bg-red-950/30 border border-red-800 text-red-300 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
-                        <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
-                        <span>{status.error}</span>
+                        <div className="flex items-center gap-2">
+                          <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+                          <span>{status.error}</span>
+                        </div>
+                        <a
+                          href={`mailto:karthikgowda8025@gmail.com?subject=${encodeURIComponent(
+                            `Portfolio Contact from ${formData.name || "Visitor"}`
+                          )}&body=${encodeURIComponent(
+                            `From: ${formData.name} (${formData.email})\n\n${formData.message}`
+                          )}`}
+                          className="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 hover:bg-zinc-800 font-mono text-[11px] w-fit shrink-0"
+                        >
+                          Open Email App
+                        </a>
                       </motion.div>
                     )}
                   </AnimatePresence>
