@@ -8,9 +8,16 @@ interface Card3DProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export default function Card3D({ children, className, ...props }: Card3DProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0, active: false });
   const [spot, setSpot] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Keep text completely flat and sharp while dragging / selecting text
+    if (e.buttons !== 0) {
+      if (tilt.active) setTilt({ x: 0, y: 0, active: false });
+      return;
+    }
+
     const card = cardRef.current;
     if (!card) return;
 
@@ -18,6 +25,14 @@ export default function Card3D({ children, className, ...props }: Card3DProps) {
     const relX = e.clientX - rect.left;
     const relY = e.clientY - rect.top;
 
+    const mouseX = relX - rect.width / 2;
+    const mouseY = relY - rect.height / 2;
+
+    const maxRotate = 3.5;
+    const rX = Number((-(mouseY / (rect.height / 2)) * maxRotate).toFixed(2));
+    const rY = Number(((mouseX / (rect.width / 2)) * maxRotate).toFixed(2));
+
+    setTilt({ x: rX, y: rY, active: true });
     setSpot({
       x: (relX / rect.width) * 100,
       y: (relY / rect.height) * 100,
@@ -25,7 +40,12 @@ export default function Card3D({ children, className, ...props }: Card3DProps) {
     });
   };
 
+  const handleMouseDown = () => {
+    setTilt({ x: 0, y: 0, active: false });
+  };
+
   const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0, active: false });
     setSpot((prev) => ({ ...prev, opacity: 0 }));
   };
 
@@ -33,11 +53,18 @@ export default function Card3D({ children, className, ...props }: Card3DProps) {
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
+      onMouseDown={handleMouseDown}
       onMouseLeave={handleMouseLeave}
-      className={`relative ${className || ""}`}
+      className={`relative transition-transform duration-200 ease-out ${className || ""}`}
+      style={{
+        transform: tilt.active
+          ? `perspective(1800px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`
+          : undefined,
+        backfaceVisibility: "hidden",
+      }}
       {...props}
     >
-      {/* Crisp mouse-following surface sheen without 3D rasterization blur */}
+      {/* Crisp mouse-following surface sheen */}
       <div
         className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300 z-10"
         style={{
